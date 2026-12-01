@@ -18,6 +18,7 @@ import {
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
 
+/** Diagram 2 – Kolo štěstí: náhodně se vybere jedno políčko s násobitelem. */
 @Component({
   selector: 'app-wheel',
   templateUrl: 'wheel.page.html',
