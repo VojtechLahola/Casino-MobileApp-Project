@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('visits the app root url', async ({ page }) => {
+test('opens the casino games screen', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#container')).toContainText('Ready to create an app?');
+
+  await expect(page.getByText('Casino', { exact: true })).toBeVisible();
+  await expect(page.getByText('Coin Flip')).toBeVisible();
+  await expect(page.getByText('Hraje se pouze o virtuální kredity.')).toBeVisible();
 });
