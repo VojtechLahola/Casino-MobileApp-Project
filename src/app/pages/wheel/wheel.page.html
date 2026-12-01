@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/games"></ion-back-button></ion-buttons>
+    <ion-title>Kolo štěstí</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>Zůstatek: <strong>{{ wallet.balance() }}</strong></p>
+
+  <ion-item>
+    <ion-input label="Sázka" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
+  </ion-item>
+
+  <p>Políčka kola:</p>
+  @for (segment of games.wheelSegments; track $index) {
+  <ion-chip [color]="$index === selectedIndex ? 'warning' : 'medium'">
+    <ion-label>{{ segment }}×</ion-label>
+  </ion-chip>
+  }
+
+  <ion-button expand="block" class="ion-margin-top" (click)="spin()">Roztočit kolo</ion-button>
+
+  @if (error) {
+  <ion-text color="danger"><p>{{ error }}</p></ion-text>
+  } @if (result) {
+  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result }}</h2></ion-text>
+  }
+</ion-content>

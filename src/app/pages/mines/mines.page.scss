@@ -1,0 +1,25 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border: 1px solid var(--ion-color-medium);
+  border-radius: 6px;
+  background: var(--ion-color-light);
+  color: var(--ion-color-dark);
+  font-weight: bold;
+}
+
+.tile.safe {
+  background: var(--ion-color-success);
+  color: #fff;
+}
+
+.tile.mine {
+  background: var(--ion-color-danger);
+  color: #fff;
+}

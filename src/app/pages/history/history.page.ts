@@ -1,18 +1,39 @@
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
+import { DatePipe } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import {
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonList,
+  IonItem,
+  IonLabel,
+  IonNote,
+  IonButton,
+  AlertController,
+} from '@ionic/angular';
+
+import { WalletService } from '../../services/wallet.service';
 
 @Component({
   selector: 'app-history',
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Historie</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content class="ion-padding">
-      <p>Historie – brzy doplněno.</p>
-    </ion-content>
-  `,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  templateUrl: 'history.page.html',
+  imports: [DatePipe, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonNote, IonButton],
 })
-export class HistoryPage {}
+export class HistoryPage {
+  wallet = inject(WalletService);
+  private alerts = inject(AlertController);
+
+  totalProfit = computed(() => this.wallet.history().reduce((sum, record) => sum + record.payout - record.bet, 0));
+
+  async clear(): Promise<void> {
+    const alert = await this.alerts.create({
+      header: 'Smazat historii?',
+      buttons: [
+        { text: 'Zrušit', role: 'cancel' },
+        { text: 'Smazat', handler: () => this.wallet.clearHistory() },
+      ],
+    });
+    await alert.present();
+  }
+}

@@ -1,18 +1,17 @@
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
+import { Component, inject } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/angular';
+
+import { WalletService } from '../../services/wallet.service';
 
 @Component({
   selector: 'app-profile',
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Profil</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content class="ion-padding">
-      <p>Profil – brzy doplněno.</p>
-    </ion-content>
-  `,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  templateUrl: 'profile.page.html',
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton],
 })
-export class ProfilePage {}
+export class ProfilePage {
+  wallet = inject(WalletService);
+
+  async addCredits(): Promise<void> {
+    await this.wallet.addCredits(1000);
+  }
+}

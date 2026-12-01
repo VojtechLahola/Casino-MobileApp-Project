@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/games"></ion-back-button></ion-buttons>
+    <ion-title>Miny</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>Zůstatek: <strong>{{ wallet.balance() }}</strong></p>
+
+  @if (!playing) {
+  <ion-item>
+    <ion-input label="Sázka" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input label="Počet min (1–24)" labelPlacement="stacked" type="number" [(ngModel)]="mineCount"></ion-input>
+  </ion-item>
+  <ion-button expand="block" class="ion-margin-top" (click)="start()">Začít hru</ion-button>
+  } @else {
+  <p>Násobitel: <strong>{{ multiplier }}×</strong> – možná výhra {{ games.round(bet * multiplier) }}</p>
+  <ion-button expand="block" color="success" [disabled]="revealed.length === 0" (click)="cashOut()">
+    Vybrat výhru
+  </ion-button>
+  } @if (error) {
+  <ion-text color="danger"><p>{{ error }}</p></ion-text>
+  } @if (result) {
+  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result }}</h2></ion-text>
+  }
+
+  <div class="grid">
+    @for (position of tiles; track position) {
+    <button
+      class="tile"
+      [class.safe]="revealed.includes(position)"
+      [class.mine]="tileText(position) === 'X'"
+      [disabled]="!playing"
+      (click)="reveal(position)"
+    >
+      {{ tileText(position) }}
+    </button>
+    }
+  </div>
+</ion-content>

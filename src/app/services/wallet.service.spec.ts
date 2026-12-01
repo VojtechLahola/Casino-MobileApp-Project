@@ -1,0 +1,98 @@
+import { Preferences } from '@capacitor/preferences';
+import { vi } from 'vitest';
+
+import { WalletService } from './wallet.service';
+
+vi.mock('@capacitor/preferences', () => ({
+  Preferences: {
+    get: vi.fn(),
+    set: vi.fn(),
+    remove: vi.fn(),
+  },
+}));
+
+describe('WalletService', () => {
+  const wallet = new WalletService();
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it('validates bets against amount, precision, and balance', () => {
+    expect(wallet.validateBet(10)).toBeNull();
+    expect(wallet.validateBet(10.5)).toBeNull();
+    expect(wallet.validateBet(0)).not.toBeNull();
+    expect(wallet.validateBet(-5)).not.toBeNull();
+    expect(wallet.validateBet(1.555)).not.toBeNull();
+    expect(wallet.validateBet(5000)).not.toBeNull();
+    expect(wallet.validateBet(Number.NaN)).not.toBeNull();
+  });
+
+  it('loads the saved wallet', async () => {
+    vi.mocked(Preferences.get).mockResolvedValueOnce({ value: '825.5' }).mockResolvedValueOnce({
+      value:
+        '[{"game":"Coin Flip","bet":5,"multiplier":1.95,"payout":9.75,"detail":"Orel","date":"2026-01-01T00:00:00.000Z"}]',
+    });
+
+    await wallet.load();
+
+    expect(wallet.balance()).toBe(825.5);
+    expect(wallet.history()).toHaveLength(1);
+  });
+
+  it('starts with the default balance when nothing is saved', async () => {
+    vi.mocked(Preferences.get).mockResolvedValue({ value: null });
+
+    await wallet.load();
+
+    expect(wallet.balance()).toBe(1000);
+    expect(wallet.history()).toEqual([]);
+  });
+
+  it('stores bets and payouts in balance and history', async () => {
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+    wallet.balance.set(1000);
+    wallet.history.set([]);
+
+    await wallet.placeBet(10);
+    const payout = await wallet.finishGame('Coin Flip', 10, 1.95, 'Padl(a) Orel');
+
+    expect(payout).toBe(19.5);
+    expect(wallet.balance()).toBe(1009.5);
+    expect(wallet.history()[0]).toMatchObject({
+      game: 'Coin Flip',
+      bet: 10,
+      multiplier: 1.95,
+      payout: 19.5,
+    });
+    expect(Preferences.set).toHaveBeenCalledWith({ key: 'balance', value: '990' });
+    expect(Preferences.set).toHaveBeenLastCalledWith({
+      key: 'history',
+      value: expect.stringContaining('"payout":19.5'),
+    });
+  });
+
+  it('adds credits and clears saved history', async () => {
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+    vi.mocked(Preferences.remove).mockResolvedValue(undefined);
+    wallet.balance.set(50);
+    wallet.history.set([
+      {
+        game: 'Coin Flip',
+        bet: 5,
+        multiplier: 0,
+        payout: 0,
+        detail: 'Panna',
+        date: '2026-01-01T00:00:00.000Z',
+      },
+    ]);
+
+    await wallet.addCredits(1000);
+    await wallet.clearHistory();
+
+    expect(wallet.balance()).toBe(1050);
+    expect(wallet.history()).toEqual([]);
+    expect(Preferences.set).toHaveBeenCalledWith({ key: 'balance', value: '1050' });
+    expect(Preferences.remove).toHaveBeenCalledWith({ key: 'history' });
+  });
+});

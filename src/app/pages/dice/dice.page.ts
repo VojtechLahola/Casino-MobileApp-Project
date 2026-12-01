@@ -1,21 +1,78 @@
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton } from '@ionic/angular';
+import { DecimalPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButtons,
+  IonBackButton,
+  IonItem,
+  IonInput,
+  IonSegment,
+  IonSegmentButton,
+  IonLabel,
+  IonButton,
+  IonText,
+  IonRange,
+} from '@ionic/angular';
+
+import { GamesService } from '../../services/games.service';
+import { WalletService } from '../../services/wallet.service';
 
 @Component({
   selector: 'app-dice',
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="/tabs/games"></ion-back-button>
-        </ion-buttons>
-        <ion-title>Dice</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content class="ion-padding">
-      <p>Dice – brzy doplněno.</p>
-    </ion-content>
-  `,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton],
+  templateUrl: 'dice.page.html',
+  imports: [
+    DecimalPipe,
+    FormsModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButtons,
+    IonBackButton,
+    IonItem,
+    IonInput,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+    IonButton,
+    IonText,
+    IonRange,
+  ],
 })
-export class DicePage {}
+export class DicePage {
+  games = inject(GamesService);
+  wallet = inject(WalletService);
+
+  bet = 10;
+  target = 50;
+  direction: 'under' | 'over' = 'under';
+  error: string | null = null;
+  result: string | null = null;
+  win = false;
+
+  get under(): boolean {
+    return this.direction === 'under';
+  }
+
+  async roll(): Promise<void> {
+    this.error = this.wallet.validateBet(this.bet);
+    if (this.error) return;
+    await this.wallet.placeBet(this.bet);
+
+    const roll = this.games.rollDice();
+    this.win = this.games.isDiceWin(roll, this.target, this.under);
+    const multiplier = this.win ? this.games.diceMultiplier(this.target, this.under) : 0;
+    const sign = this.under ? '<' : '>';
+    const payout = await this.wallet.finishGame(
+      'Kostky',
+      this.bet,
+      multiplier,
+      `Padlo ${roll} (${sign} ${this.target})`,
+    );
+    this.result = `Padlo ${roll}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+  }
+}

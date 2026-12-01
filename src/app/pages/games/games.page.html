@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Casino</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Zůstatek: {{ wallet.balance() }} kreditů</h2>
+
+  <ion-list>
+    @for (game of games; track game.name) {
+    <ion-item [routerLink]="game.link" detail="true">
+      <ion-label>
+        <h2>{{ game.name }}</h2>
+        <p>{{ game.description }}</p>
+      </ion-label>
+    </ion-item>
+    }
+  </ion-list>
+
+  <ion-note>Hraje se pouze o virtuální kredity.</ion-note>
+</ion-content>
