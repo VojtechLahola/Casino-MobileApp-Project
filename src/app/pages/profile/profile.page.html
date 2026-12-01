@@ -5,6 +5,30 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2>Zůstatek: {{ wallet.balance() }} kreditů</h2>
-  <ion-button expand="block" color="success" (click)="addCredits()">Doplnit 1000 kreditů</ion-button>
+  <div class="center">
+    <ion-avatar class="avatar">
+      @if (profile.photo()) {
+      <img [src]="profile.photo()" alt="Profilová fotka" />
+      } @else {
+      <div class="placeholder">{{ profile.name().charAt(0) }}</div>
+      }
+    </ion-avatar>
+    <h2>{{ profile.name() }}</h2>
+    <p>Zůstatek: <strong>{{ wallet.balance() }}</strong> kreditů</p>
+  </div>
+
+  <ion-button expand="block" fill="outline" (click)="takePhoto()">Změnit fotku</ion-button>
+
+  <ion-item class="ion-margin-top">
+    <ion-input label="Jméno" labelPlacement="stacked" [(ngModel)]="name"></ion-input>
+  </ion-item>
+  <ion-button expand="block" (click)="saveName()">Uložit jméno</ion-button>
+
+  <ion-button expand="block" color="success" class="ion-margin-top" (click)="addCredits()">
+    Doplnit 1000 kreditů
+  </ion-button>
+
+  @if (message) {
+  <ion-text color="medium"><p class="center">{{ message }}</p></ion-text>
+  }
 </ion-content>
