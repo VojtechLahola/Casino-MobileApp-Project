@@ -15,6 +15,7 @@ import {
   IonLabel,
 } from '@ionic/angular';
 
+import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -40,6 +41,7 @@ import { WalletService } from '../../services/wallet.service';
 })
 export class WheelPage {
   games = inject(GamesService);
+  private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
 
   bet = 10;
@@ -58,5 +60,6 @@ export class WheelPage {
     const payout = await this.wallet.finishGame('Kolo štěstí', this.bet, multiplier, `Kolo: ${multiplier}×`);
     this.win = payout > this.bet;
     this.result = `Kolo se zastavilo na ${multiplier}× – vyplaceno ${payout} kreditů.`;
+    await this.feedback.gameResult(this.win);
   }
 }

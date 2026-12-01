@@ -16,6 +16,7 @@ import {
   IonText,
 } from '@ionic/angular';
 
+import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -42,6 +43,7 @@ import { WalletService } from '../../services/wallet.service';
 })
 export class CoinFlipPage {
   private games = inject(GamesService);
+  private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
 
   bet = 10;
@@ -65,5 +67,6 @@ export class CoinFlipPage {
     const payout = await this.wallet.finishGame('Coin Flip', this.bet, multiplier, `Padl(a) ${landed}`);
 
     this.result = `Padl(a) ${landed}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+    await this.feedback.gameResult(this.win);
   }
 }

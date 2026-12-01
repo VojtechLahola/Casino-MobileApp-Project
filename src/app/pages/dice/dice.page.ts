@@ -18,6 +18,7 @@ import {
   IonRange,
 } from '@ionic/angular';
 
+import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -45,6 +46,7 @@ import { WalletService } from '../../services/wallet.service';
 })
 export class DicePage {
   games = inject(GamesService);
+  private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
 
   bet = 10;
@@ -74,5 +76,6 @@ export class DicePage {
       `Padlo ${roll} (${sign} ${this.target})`,
     );
     this.result = `Padlo ${roll}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+    await this.feedback.gameResult(this.win);
   }
 }

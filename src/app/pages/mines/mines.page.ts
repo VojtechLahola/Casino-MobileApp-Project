@@ -13,6 +13,7 @@ import {
   IonText,
 } from '@ionic/angular';
 
+import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -36,6 +37,7 @@ import { WalletService } from '../../services/wallet.service';
 })
 export class MinesPage {
   games = inject(GamesService);
+  private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
 
   bet = 10;
@@ -72,6 +74,7 @@ export class MinesPage {
       this.win = false;
       await this.wallet.finishGame('Miny', this.bet, 0, `Mina po ${this.revealed.length} políčkách`);
       this.result = 'Trefil jsi minu – prohra.';
+      await this.feedback.gameResult(false);
       return;
     }
 
@@ -95,6 +98,7 @@ export class MinesPage {
       `Výběr po ${this.revealed.length} políčkách`,
     );
     this.result = `Výhra ${payout} kreditů (${this.multiplier}×)!`;
+    await this.feedback.gameResult(true);
   }
 
   tileText(position: number): string {
