@@ -17,7 +17,11 @@
   </ion-item>
   <ion-button expand="block" class="ion-margin-top" (click)="start()">Začít hru</ion-button>
   } @else {
+  @if (revealed.length > 0) {
   <p>Násobitel: <strong>{{ multiplier }}×</strong> – možná výhra {{ games.round(bet * multiplier) }}</p>
+  } @else {
+  <p>Odkryj první políčko.</p>
+  }
   <ion-button expand="block" color="success" [disabled]="revealed.length === 0" (click)="cashOut()">
     Vybrat výhru
   </ion-button>

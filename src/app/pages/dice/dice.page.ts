@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader,
@@ -48,6 +48,7 @@ export class DicePage {
   games = inject(GamesService);
   private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
+  private cdr = inject(ChangeDetectorRef);
 
   bet = 10;
   target = 50;
@@ -76,6 +77,7 @@ export class DicePage {
       `Padlo ${roll} (${sign} ${this.target})`,
     );
     this.result = `Padlo ${roll}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+    this.cdr.markForCheck();
     await this.feedback.gameResult(this.win);
   }
 }

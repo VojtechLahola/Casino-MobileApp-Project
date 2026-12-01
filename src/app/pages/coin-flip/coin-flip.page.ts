@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader,
@@ -45,6 +45,7 @@ export class CoinFlipPage {
   private games = inject(GamesService);
   private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
+  private cdr = inject(ChangeDetectorRef);
 
   bet = 10;
   choice: 'Panna' | 'Orel' = 'Panna';
@@ -67,6 +68,7 @@ export class CoinFlipPage {
     const payout = await this.wallet.finishGame('Coin Flip', this.bet, multiplier, `Padl(a) ${landed}`);
 
     this.result = `Padl(a) ${landed}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+    this.cdr.markForCheck();
     await this.feedback.gameResult(this.win);
   }
 }

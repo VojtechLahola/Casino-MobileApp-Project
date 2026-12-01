@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonHeader,
@@ -43,6 +43,7 @@ export class WheelPage {
   games = inject(GamesService);
   private feedback = inject(FeedbackService);
   wallet = inject(WalletService);
+  private cdr = inject(ChangeDetectorRef);
 
   bet = 10;
   error: string | null = null;
@@ -60,6 +61,7 @@ export class WheelPage {
     const payout = await this.wallet.finishGame('Kolo štěstí', this.bet, multiplier, `Kolo: ${multiplier}×`);
     this.win = payout > this.bet;
     this.result = `Kolo se zastavilo na ${multiplier}× – vyplaceno ${payout} kreditů.`;
+    this.cdr.markForCheck();
     await this.feedback.gameResult(this.win);
   }
 }
