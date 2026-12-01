@@ -5,8 +5,8 @@ import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
   selector: 'app-games',
   template: `
     <ion-header>
-      <ion-toolbar>
-        <ion-title>Hry</ion-title>
+      <ion-toolbar color="primary">
+        <ion-title>Casino</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding">

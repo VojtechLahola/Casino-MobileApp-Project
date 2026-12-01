@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Ikona aplikace: bílá kostka na modrém pozadí -->
+  <rect width="1024" height="1024" fill="#3171e0"/>
+  <rect x="292" y="292" width="440" height="440" rx="70" fill="#ffffff"/>
+  <circle cx="400" cy="400" r="42" fill="#1e2a3a"/>
+  <circle cx="624" cy="400" r="42" fill="#1e2a3a"/>
+  <circle cx="512" cy="512" r="42" fill="#1e2a3a"/>
+  <circle cx="400" cy="624" r="42" fill="#1e2a3a"/>
+  <circle cx="624" cy="624" r="42" fill="#1e2a3a"/>
+</svg>
