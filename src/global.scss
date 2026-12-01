@@ -35,3 +35,91 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+/* ---------- Casino look ---------- */
+:root {
+  --casino-gold: #f5b82e;
+  --casino-gold-dark: #d99a0b;
+  --casino-radius: 16px;
+}
+
+ion-toolbar.ion-color-primary {
+  --background: linear-gradient(135deg, #3b1fa8 0%, #6a3de8 60%, #8a5cf0 100%);
+  --color: #fff;
+}
+
+ion-title {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-button {
+  --border-radius: 14px;
+  --box-shadow: 0 4px 12px rgba(106, 61, 232, 0.25);
+  min-height: 48px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+
+ion-button[fill='outline'],
+ion-button[disabled] {
+  --box-shadow: none;
+}
+
+ion-item {
+  --border-radius: 12px;
+  --padding-start: 14px;
+}
+
+ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+ion-segment {
+  --background: rgba(106, 61, 232, 0.08);
+  border-radius: 14px;
+}
+
+ion-tab-bar {
+  --border: none;
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.12);
+  min-height: 58px;
+}
+
+ion-tab-button {
+  --color-selected: var(--ion-color-primary);
+  font-weight: 600;
+}
+
+/* Zůstatek jako karta */
+.balance-card {
+  margin: 4px 0 18px;
+  padding: 18px 20px;
+  border-radius: var(--casino-radius);
+  background: linear-gradient(135deg, #2a1480 0%, #5a2fd0 100%);
+  color: var(--casino-gold);
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(58, 31, 168, 0.35);
+}
+
+/* Seznam her jako karty */
+.game-list ion-item {
+  --background: var(--ion-item-background, #fff);
+  margin-bottom: 12px;
+  border-radius: var(--casino-radius);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.game-list h2 {
+  font-weight: 700;
+}

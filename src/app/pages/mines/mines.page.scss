@@ -12,6 +12,13 @@
   background: var(--ion-color-light);
   color: var(--ion-color-dark);
   font-weight: bold;
+  font-size: 18px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.tile:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .tile.safe {

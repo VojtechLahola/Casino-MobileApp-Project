@@ -5,9 +5,9 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2>Zůstatek: {{ wallet.balance() }} kreditů</h2>
+  <h2 class="balance-card">Zůstatek: {{ wallet.balance() }} kreditů</h2>
 
-  <ion-list>
+  <ion-list class="game-list">
     @for (game of games; track game.name) {
     <ion-item [routerLink]="game.link" detail="true">
       <ion-label>
