@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonButton, IonIcon } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonIcon } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   chevronForward,
@@ -8,7 +8,6 @@ import {
   diceOutline,
   flameOutline,
   logoBitcoin,
-  settingsOutline,
   syncCircleOutline,
   trophyOutline,
 } from 'ionicons/icons';
@@ -20,7 +19,7 @@ import { WalletService } from '../../services/wallet.service';
   selector: 'app-games',
   templateUrl: 'games.page.html',
   styleUrls: ['games.page.scss'],
-  imports: [RouterLink, IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonButton, IonIcon],
+  imports: [RouterLink, IonHeader, IonToolbar, IonTitle, IonContent, IonIcon],
 })
 export class GamesPage {
   wallet = inject(WalletService);
@@ -34,6 +33,6 @@ export class GamesPage {
   ];
 
   constructor() {
-    addIcons({ chevronForward, dice, diceOutline, flameOutline, logoBitcoin, settingsOutline, syncCircleOutline, trophyOutline });
+    addIcons({ chevronForward, dice, diceOutline, flameOutline, logoBitcoin, syncCircleOutline, trophyOutline });
   }
 }

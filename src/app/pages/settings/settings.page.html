@@ -1,11 +1,16 @@
 <ion-header>
   <ion-toolbar color="primary">
-    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/games"></ion-back-button></ion-buttons>
     <ion-title>Nastavení</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <ion-segment [value]="section()" (ionChange)="setSection($event.detail.value)">
+    <ion-segment-button value="ui"><ion-label>UI</ion-label></ion-segment-button>
+    <ion-segment-button value="account"><ion-label>Účet</ion-label></ion-segment-button>
+  </ion-segment>
+
+  @if (section() === 'ui') {
   <h3 class="section-title">Vzhled</h3>
   <ion-segment [value]="theme.mode()" (ionChange)="setTheme($event.detail.value)">
     <ion-segment-button value="system"><ion-label>Systém</ion-label></ion-segment-button>
@@ -13,4 +18,31 @@
     <ion-segment-button value="dark"><ion-label>Tmavý</ion-label></ion-segment-button>
   </ion-segment>
   <p class="hint">Systém se řídí nastavením telefonu. Volba se pamatuje i po zavření aplikace.</p>
+  } @else {
+  <div class="center">
+    <ion-avatar class="avatar" (click)="takePhoto('camera')">
+      @if (profile.photo()) {
+      <img [src]="profile.photo()" alt="Profilová fotka" />
+      } @else {
+      <div class="placeholder">{{ profile.name().charAt(0) }}</div>
+      }
+    </ion-avatar>
+    <h2>{{ profile.name() }}</h2>
+  </div>
+
+  <h3 class="section-title">Profilová fotka</h3>
+  <div class="photo-actions">
+    <ion-button fill="outline" (click)="takePhoto('camera')">Vyfotit</ion-button>
+    <ion-button fill="outline" (click)="takePhoto('gallery')">Z galerie</ion-button>
+  </div>
+  @if (profile.photo()) {
+  <ion-button expand="block" fill="clear" color="medium" size="small" (click)="removePhoto()">
+    Odebrat fotku
+  </ion-button>
+  }
+
+  @if (message()) {
+  <ion-text color="medium"><p class="center">{{ message() }}</p></ion-text>
+  }
+  }
 </ion-content>

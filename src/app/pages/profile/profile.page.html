@@ -6,7 +6,7 @@
 
 <ion-content class="ion-padding">
   <div class="center">
-    <ion-avatar class="avatar" (click)="takePhoto('camera')">
+    <ion-avatar class="avatar" routerLink="/tabs/settings" [queryParams]="{ section: 'account' }">
       @if (profile.photo()) {
       <img [src]="profile.photo()" alt="Profilová fotka" />
       } @else {
@@ -21,16 +21,6 @@
     }
     <p>Zůstatek: <strong>{{ wallet.balance() }}</strong> kreditů</p>
   </div>
-
-  <div class="photo-actions">
-    <ion-button fill="outline" (click)="takePhoto('camera')">Vyfotit</ion-button>
-    <ion-button fill="outline" (click)="takePhoto('gallery')">Z galerie</ion-button>
-  </div>
-  @if (profile.photo()) {
-  <ion-button expand="block" fill="clear" color="medium" size="small" (click)="removePhoto()">
-    Odebrat fotku
-  </ion-button>
-  }
 
   <ion-item class="ion-margin-top">
     <ion-input label="Jméno" labelPlacement="stacked" [(ngModel)]="name"></ion-input>

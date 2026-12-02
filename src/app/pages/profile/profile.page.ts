@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
@@ -14,7 +14,7 @@ import {
 } from '@ionic/angular';
 
 import { AuthService } from '../../services/auth.service';
-import { type PhotoSource, ProfileService } from '../../services/profile.service';
+import { ProfileService } from '../../services/profile.service';
 import { WalletService } from '../../services/wallet.service';
 
 @Component({
@@ -23,6 +23,7 @@ import { WalletService } from '../../services/wallet.service';
   styleUrls: ['profile.page.scss'],
   imports: [
     FormsModule,
+    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -76,24 +77,6 @@ export class ProfilePage {
 
     await this.profile.saveName(name);
     this.message.set('Jméno uloženo.');
-  }
-
-  async takePhoto(source: PhotoSource = 'camera'): Promise<void> {
-    try {
-      const saved = await this.profile.takePhoto(source);
-      if (saved) {
-        this.message.set('Profilová fotka uložena.');
-      }
-    } catch (error) {
-      this.message.set(
-        `Fotku se nepodařilo uložit: ${error instanceof Error ? error.message : String(error)}`,
-      );
-    }
-  }
-
-  async removePhoto(): Promise<void> {
-    await this.profile.removePhoto();
-    this.message.set('Profilová fotka odebrána.');
   }
 
   async addCredits(): Promise<void> {
