@@ -8,14 +8,12 @@ import {
   diceOutline,
   flameOutline,
   logoBitcoin,
-  moon,
-  sunny,
+  settingsOutline,
   syncCircleOutline,
   trophyOutline,
 } from 'ionicons/icons';
 
 import { ProfileService } from '../../services/profile.service';
-import { ThemeService } from '../../services/theme.service';
 import { WalletService } from '../../services/wallet.service';
 
 @Component({
@@ -27,7 +25,6 @@ import { WalletService } from '../../services/wallet.service';
 export class GamesPage {
   wallet = inject(WalletService);
   profile = inject(ProfileService);
-  theme = inject(ThemeService);
 
   games = [
     { name: 'Coin Flip', description: 'Panna nebo orel, výhra 1.95×', link: '/tabs/games/coin-flip', icon: 'logo-bitcoin' },
@@ -37,6 +34,6 @@ export class GamesPage {
   ];
 
   constructor() {
-    addIcons({ chevronForward, dice, diceOutline, flameOutline, logoBitcoin, moon, sunny, syncCircleOutline, trophyOutline });
+    addIcons({ chevronForward, dice, diceOutline, flameOutline, logoBitcoin, settingsOutline, syncCircleOutline, trophyOutline });
   }
 }

@@ -2,11 +2,8 @@
   <ion-toolbar color="primary">
     <ion-title>Casino</ion-title>
     <ion-buttons slot="end">
-      <ion-button
-        [attr.aria-label]="theme.isDark() ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'"
-        (click)="theme.toggle()"
-      >
-        <ion-icon slot="icon-only" [name]="theme.isDark() ? 'sunny' : 'moon'"></ion-icon>
+      <ion-button routerLink="/tabs/settings" aria-label="Nastavení">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
