@@ -35,7 +35,6 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 @import '@ionic/angular/css/palettes/dark.class.css';
 
-
 /* ---------- Casino look ---------- */
 :root {
   --casino-gold: #f5b82e;
@@ -95,4 +94,75 @@ ion-tab-bar {
 ion-tab-button {
   --color-selected: var(--ion-color-primary);
   font-weight: 600;
+}
+
+.game-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.2);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(var(--ion-color-primary-rgb), 0.12), var(--ion-background-color));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.game-result__mark {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(var(--ion-color-primary-rgb), 0.16);
+  color: var(--ion-color-primary);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.game-result__copy {
+  min-width: 0;
+}
+
+.game-result__copy strong {
+  color: var(--ion-color-primary);
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+}
+
+.game-result__copy p {
+  margin: 4px 0 0;
+  color: var(--ion-text-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.game-result--win {
+  border-color: rgba(var(--ion-color-success-rgb), 0.38);
+  background: linear-gradient(135deg, rgba(var(--ion-color-success-rgb), 0.16), var(--ion-background-color));
+}
+
+.game-result--win .game-result__mark {
+  background: var(--ion-color-success);
+  color: var(--ion-color-success-contrast);
+}
+
+.game-result--win .game-result__copy strong {
+  color: var(--ion-color-success-shade);
+}
+
+.game-result--loss {
+  border-color: rgba(var(--ion-color-danger-rgb), 0.3);
+  background: linear-gradient(135deg, rgba(var(--ion-color-danger-rgb), 0.1), var(--ion-background-color));
+}
+
+.game-result--loss .game-result__mark {
+  background: var(--ion-color-danger);
+  color: var(--ion-color-danger-contrast);
+}
+
+.game-result--loss .game-result__copy strong {
+  color: var(--ion-color-danger);
 }

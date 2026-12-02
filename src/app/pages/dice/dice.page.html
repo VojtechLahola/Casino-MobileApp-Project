@@ -36,6 +36,18 @@
   @if (error) {
   <ion-text color="danger"><p>{{ error | translate }}</p></ion-text>
   } @if (result) {
-  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result | translate }}</h2></ion-text>
+  <div
+    class="game-result"
+    [class.game-result--win]="win"
+    [class.game-result--loss]="!win"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="game-result__mark" aria-hidden="true">{{ win ? '✓' : '×' }}</span>
+    <div class="game-result__copy">
+      <strong>{{ (win ? 'Výhra' : 'Prohra') | translate }}</strong>
+      <p>{{ result | translate }}</p>
+    </div>
+  </div>
   }
 </ion-content>

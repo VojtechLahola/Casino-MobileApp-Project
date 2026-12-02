@@ -138,6 +138,7 @@ const translations: Record<string, string> = {
   'Padlo {roll}.': 'You rolled {roll}.',
   Výhra: 'You win',
   Prohra: 'You lose',
+  Výsledek: 'Result',
   'Doplnit 1000 kreditů': 'Claim 1,000 credits',
   'Další doplnění za {hours} h {minutes} min': 'Next claim in {hours}h {minutes}m',
   'Připsáno 1000 kreditů.': '1,000 credits added.',
