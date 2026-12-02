@@ -14,7 +14,7 @@ import {
 } from '@ionic/angular';
 
 import { AuthService } from '../../services/auth.service';
-import { ProfileService } from '../../services/profile.service';
+import { type PhotoSource, ProfileService } from '../../services/profile.service';
 import { WalletService } from '../../services/wallet.service';
 
 @Component({
@@ -48,13 +48,22 @@ export class ProfilePage {
     this.message.set('Jméno uloženo.');
   }
 
-  async takePhoto(): Promise<void> {
+  async takePhoto(source: PhotoSource = 'camera'): Promise<void> {
     try {
-      await this.profile.takePhoto();
-      this.message.set('Fotka uložena.');
+      const saved = await this.profile.takePhoto(source);
+      if (saved) {
+        this.message.set('Profilová fotka uložena.');
+      }
     } catch (error) {
-      this.message.set(`Fotku se nepodařilo uložit: ${error instanceof Error ? error.message : String(error)}`);
+      this.message.set(
+        `Fotku se nepodařilo uložit: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
+  }
+
+  async removePhoto(): Promise<void> {
+    await this.profile.removePhoto();
+    this.message.set('Profilová fotka odebrána.');
   }
 
   async addCredits(): Promise<void> {

@@ -16,6 +16,7 @@ import {
 import { firebaseConfig, isFirebaseConfigured } from '../../environments/firebase.config';
 import { START_BALANCE_BY_ROLE, roleForEmail } from '../models/user-role.model';
 
+import { ProfileService } from './profile.service';
 import { WalletService } from './wallet.service';
 
 /**
@@ -33,6 +34,7 @@ export class AuthService {
 
   private auth: Auth | null = null;
   private wallet = inject(WalletService);
+  private profile = inject(ProfileService);
 
   constructor() {
     if (!this.configured) {
@@ -73,11 +75,15 @@ export class AuthService {
     await this.applyUser(null);
   }
 
-  /** Nastaví přihlášeného uživatele a načte jeho vlastní peněženku. */
+  /** Nastaví přihlášeného uživatele a načte jeho vlastní peněženku a profil. */
   private async applyUser(user: User | null): Promise<void> {
     this.user.set(user);
     const startBalance = START_BALANCE_BY_ROLE[roleForEmail(user?.email)];
-    await this.wallet.load(user?.uid ?? null, startBalance);
+    const owner = user?.uid ?? null;
+    await Promise.all([
+      this.wallet.load(owner, startBalance),
+      this.profile.load(owner, user?.displayName || 'Hráč'),
+    ]);
   }
 
   private requireAuth(): Auth {
