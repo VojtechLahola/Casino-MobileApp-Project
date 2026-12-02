@@ -5,12 +5,18 @@ import type { GameName, GameRecord } from '../models/game-record.model';
 
 const BALANCE_KEY = 'balance';
 const HISTORY_KEY = 'history';
+const LAST_TOP_UP_KEY = 'lastTopUp';
 const START_BALANCE = 1000;
+
+/** Doplnění kreditů v profilu je možné jednou za 24 hodin. */
+export const TOP_UP_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
 @Injectable({ providedIn: 'root' })
 export class WalletService {
   balance = signal(START_BALANCE);
   history = signal<GameRecord[]>([]);
+  /** Čas posledního doplnění kreditů (ms od epochy) nebo null. */
+  lastTopUp = signal<number | null>(null);
 
   /** UID přihlášeného uživatele – každý účet má vlastní zůstatek a historii. */
   private owner: string | null = null;
@@ -21,13 +27,15 @@ export class WalletService {
    */
   async load(owner: string | null = null, startBalance = START_BALANCE): Promise<void> {
     this.owner = owner;
-    const [balance, history] = await Promise.all([
+    const [balance, history, lastTopUp] = await Promise.all([
       Preferences.get({ key: this.key(BALANCE_KEY) }),
       Preferences.get({ key: this.key(HISTORY_KEY) }),
+      Preferences.get({ key: this.key(LAST_TOP_UP_KEY) }),
     ]);
 
     this.balance.set(balance.value === null ? startBalance : Number(balance.value));
     this.history.set(history.value === null ? [] : JSON.parse(history.value));
+    this.lastTopUp.set(lastTopUp.value === null ? null : Number(lastTopUp.value));
   }
 
   validateBet(bet: number | null): string | null {
@@ -74,6 +82,24 @@ export class WalletService {
 
     this.balance.set(this.round(this.balance() + amount));
     await this.saveBalance();
+  }
+
+  /** Kdy bude možné znovu doplnit kredity (ms od epochy), nebo null, pokud už teď. */
+  nextTopUpAt(now = Date.now()): number | null {
+    const last = this.lastTopUp();
+    if (last === null) return null;
+    const next = last + TOP_UP_COOLDOWN_MS;
+    return next > now ? next : null;
+  }
+
+  /** Doplní kredity, pokud od posledního doplnění uplynulo 24 hodin. */
+  async claimTopUp(amount: number, now = Date.now()): Promise<boolean> {
+    if (this.nextTopUpAt(now) !== null) return false;
+
+    await this.addCredits(amount);
+    this.lastTopUp.set(now);
+    await Preferences.set({ key: this.key(LAST_TOP_UP_KEY), value: String(now) });
+    return true;
   }
 
   /** Admin: nastaví zůstatek na libovolnou nezápornou částku. */

@@ -37,8 +37,14 @@
   </ion-item>
   <ion-button expand="block" (click)="saveName()">Uložit jméno</ion-button>
 
-  <ion-button expand="block" color="success" class="ion-margin-top" (click)="addCredits()">
-    Doplnit 1000 kreditů
+  <ion-button
+    expand="block"
+    color="success"
+    class="ion-margin-top"
+    [disabled]="!canTopUp()"
+    (click)="addCredits()"
+  >
+    {{ topUpLabel() }}
   </ion-button>
 
   @if (auth.role() === 'admin') {

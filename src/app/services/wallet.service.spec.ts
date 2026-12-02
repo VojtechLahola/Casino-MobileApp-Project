@@ -29,15 +29,19 @@ describe('WalletService', () => {
   });
 
   it('loads the saved wallet', async () => {
-    vi.mocked(Preferences.get).mockResolvedValueOnce({ value: '825.5' }).mockResolvedValueOnce({
-      value:
-        '[{"game":"Coin Flip","bet":5,"multiplier":1.95,"payout":9.75,"detail":"Orel","date":"2026-01-01T00:00:00.000Z"}]',
-    });
+    vi.mocked(Preferences.get)
+      .mockResolvedValueOnce({ value: '825.5' })
+      .mockResolvedValueOnce({
+        value:
+          '[{"game":"Coin Flip","bet":5,"multiplier":1.95,"payout":9.75,"detail":"Orel","date":"2026-01-01T00:00:00.000Z"}]',
+      })
+      .mockResolvedValueOnce({ value: '1700000000000' });
 
     await wallet.load();
 
     expect(wallet.balance()).toBe(825.5);
     expect(wallet.history()).toHaveLength(1);
+    expect(wallet.lastTopUp()).toBe(1_700_000_000_000);
   });
 
   it('starts with the default balance when nothing is saved', async () => {
@@ -107,6 +111,38 @@ describe('WalletService', () => {
     expect(wallet.balance()).toBe(9900);
     expect(Preferences.set).toHaveBeenCalledWith({ key: 'balance:uid-123', value: '9900' });
     await wallet.load();
+  });
+
+  it('allows a top-up only once per 24 hours', async () => {
+    vi.mocked(Preferences.get).mockResolvedValue({ value: null });
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+    await wallet.load();
+    const start = Date.parse('2026-01-01T10:00:00Z');
+    const hour = 60 * 60 * 1000;
+
+    expect(await wallet.claimTopUp(1000, start)).toBe(true);
+    expect(wallet.balance()).toBe(2000);
+    expect(Preferences.set).toHaveBeenCalledWith({ key: 'lastTopUp', value: String(start) });
+
+    expect(await wallet.claimTopUp(1000, start + 23 * hour)).toBe(false);
+    expect(wallet.balance()).toBe(2000);
+    expect(wallet.nextTopUpAt(start + 23 * hour)).toBe(start + 24 * hour);
+
+    expect(await wallet.claimTopUp(1000, start + 24 * hour)).toBe(true);
+    expect(wallet.balance()).toBe(3000);
+  });
+
+  it('keeps a separate top-up cooldown for each account', async () => {
+    vi.mocked(Preferences.get).mockResolvedValue({ value: null });
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+    await wallet.load('uid-a');
+    await wallet.claimTopUp(1000, 1000);
+    expect(Preferences.set).toHaveBeenCalledWith({ key: 'lastTopUp:uid-a', value: '1000' });
+
+    await wallet.load('uid-b');
+
+    expect(wallet.lastTopUp()).toBeNull();
+    expect(wallet.nextTopUpAt(2000)).toBeNull();
   });
 
   it('lets an admin set the balance and rejects negative amounts', async () => {

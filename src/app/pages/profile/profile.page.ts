@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -33,8 +33,27 @@ export class ProfilePage {
   message = signal<string | null>(null);
   adminBalance: number | null = null;
 
+  /** Aktuální čas, obnovuje se každých 30 s kvůli odpočtu do dalšího doplnění. */
+  private now = signal(Date.now());
+  private timer: ReturnType<typeof setInterval> | null = null;
+
+  topUpLabel = computed(() => {
+    const next = this.wallet.nextTopUpAt(this.now());
+    if (next === null) return 'Doplnit 1000 kreditů';
+    const minutes = Math.max(1, Math.ceil((next - this.now()) / 60_000));
+    return `Další doplnění za ${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+  });
+  canTopUp = computed(() => this.wallet.nextTopUpAt(this.now()) === null);
+
   ionViewWillEnter(): void {
     this.name = this.profile.name();
+    this.now.set(Date.now());
+    this.timer = setInterval(() => this.now.set(Date.now()), 30_000);
+  }
+
+  ionViewWillLeave(): void {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
   }
 
   async saveName(): Promise<void> {
@@ -67,8 +86,9 @@ export class ProfilePage {
   }
 
   async addCredits(): Promise<void> {
-    await this.wallet.addCredits(1000);
-    this.message.set('Připsáno 1000 kreditů.');
+    this.now.set(Date.now());
+    const claimed = await this.wallet.claimTopUp(1000);
+    this.message.set(claimed ? 'Připsáno 1000 kreditů.' : 'Kredity můžeš doplnit jen jednou za 24 hodin.');
   }
 
   async logout(): Promise<void> {
