@@ -1,0 +1,58 @@
+.login-content {
+  --background: linear-gradient(160deg, #2a1480 0%, #5a2fd0 55%, #8a5cf0 100%);
+}
+
+.login-wrapper {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) 20px 24px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand {
+  margin-bottom: 28px;
+  color: #fff;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    color: var(--casino-gold);
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    opacity: 0.85;
+  }
+}
+
+.login-card {
+  padding: 20px 16px;
+  border-radius: 20px;
+  background: var(--ion-background-color, #fff);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+
+  ion-segment {
+    margin-bottom: 12px;
+  }
+
+  ion-item {
+    --background: transparent;
+  }
+
+  ion-button {
+    margin-top: 18px;
+  }
+}
+
+.message {
+  margin: 12px 4px 0;
+  font-size: 14px;
+  text-align: center;
+}

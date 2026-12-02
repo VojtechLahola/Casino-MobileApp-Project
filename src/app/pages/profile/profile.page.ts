@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
@@ -12,6 +13,7 @@ import {
   IonText,
 } from '@ionic/angular';
 
+import { AuthService } from '../../services/auth.service';
 import { ProfileService } from '../../services/profile.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -24,6 +26,8 @@ import { WalletService } from '../../services/wallet.service';
 export class ProfilePage {
   profile = inject(ProfileService);
   wallet = inject(WalletService);
+  auth = inject(AuthService);
+  private router = inject(Router);
 
   name = '';
   message: string | null = null;
@@ -55,5 +59,10 @@ export class ProfilePage {
   async addCredits(): Promise<void> {
     await this.wallet.addCredits(1000);
     this.message = 'Připsáno 1000 kreditů.';
+  }
+
+  async logout(): Promise<void> {
+    await this.auth.logout();
+    await this.router.navigateByUrl('/login', { replaceUrl: true });
   }
 }

@@ -8,6 +8,19 @@ Casino app built with Ionic, Angular, and Capacitor. The games use virtual credi
 Node.js and npm
 ```
 
+## User accounts (Firebase)
+
+Login and registration use Firebase Authentication (email + password).
+
+1. Create a project at https://console.firebase.google.com.
+2. In **Build → Authentication → Sign-in method**, enable **Email/Password**.
+3. In **Project settings → Your apps**, add a **Web app** and copy its config.
+4. Paste `apiKey`, `authDomain`, `projectId` and `appId` into
+   `src/environments/firebase.config.ts`.
+
+Until the config is filled in, the app opens on the login screen and shows a
+message that Firebase is not configured.
+
 ## Install and run
 
 ```bash

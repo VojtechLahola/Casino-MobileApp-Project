@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('opens the casino games screen', async ({ page }) => {
+test('nepřihlášeného uživatele pošle na přihlašovací obrazovku', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByText('Casino', { exact: true })).toBeVisible();
-  await expect(page.getByText('Coin Flip')).toBeVisible();
-  await expect(page.getByText('Hraje se pouze o virtuální kredity.')).toBeVisible();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole('heading', { name: 'Casino' })).toBeVisible();
+  await expect(page.getByText('Přihlášení')).toBeVisible();
+  await expect(page.getByText('Registrace')).toBeVisible();
 });
