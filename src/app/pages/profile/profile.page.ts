@@ -11,22 +11,41 @@ import {
   IonInput,
   IonAvatar,
   IonText,
+  IonSegment,
+  IonSegmentButton,
+  IonLabel,
 } from '@ionic/angular';
 
 import { AuthService } from '../../services/auth.service';
 import { type PhotoSource, ProfileService } from '../../services/profile.service';
+import { type ThemeMode, ThemeService } from '../../services/theme.service';
 import { WalletService } from '../../services/wallet.service';
 
 @Component({
   selector: 'app-profile',
   templateUrl: 'profile.page.html',
   styleUrls: ['profile.page.scss'],
-  imports: [FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonItem, IonInput, IonAvatar, IonText],
+  imports: [
+    FormsModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonItem,
+    IonInput,
+    IonAvatar,
+    IonText,
+    IonSegment,
+    IonSegmentButton,
+    IonLabel,
+  ],
 })
 export class ProfilePage {
   profile = inject(ProfileService);
   wallet = inject(WalletService);
   auth = inject(AuthService);
+  theme = inject(ThemeService);
   private router = inject(Router);
 
   name = '';
@@ -89,6 +108,12 @@ export class ProfilePage {
     this.now.set(Date.now());
     const claimed = await this.wallet.claimTopUp(1000);
     this.message.set(claimed ? 'Připsáno 1000 kreditů.' : 'Kredity můžeš doplnit jen jednou za 24 hodin.');
+  }
+
+  setTheme(mode: unknown): void {
+    if (mode === 'system' || mode === 'light' || mode === 'dark') {
+      void this.theme.setMode(mode as ThemeMode);
+    }
   }
 
   async logout(): Promise<void> {

@@ -47,6 +47,13 @@
     {{ topUpLabel() }}
   </ion-button>
 
+  <h3 class="section-title">Vzhled</h3>
+  <ion-segment [value]="theme.mode()" (ionChange)="setTheme($event.detail.value)">
+    <ion-segment-button value="system"><ion-label>Systém</ion-label></ion-segment-button>
+    <ion-segment-button value="light"><ion-label>Světlý</ion-label></ion-segment-button>
+    <ion-segment-button value="dark"><ion-label>Tmavý</ion-label></ion-segment-button>
+  </ion-segment>
+
   @if (auth.role() === 'admin') {
   <div class="admin-panel">
     <h3>Administrace</h3>
