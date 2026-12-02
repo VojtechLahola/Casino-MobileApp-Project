@@ -1,0 +1,17 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #3171e0;
+
+  img {
+    width: 120px;
+    height: 120px;
+    border-radius: 28px;
+  }
+}

@@ -3,13 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
   IonContent,
-  IonSegment,
-  IonSegmentButton,
-  IonLabel,
-  IonItem,
   IonInput,
   IonButton,
-  IonText,
+  IonSpinner,
+  IonInputPasswordToggle,
 } from '@ionic/angular';
 
 import { authErrorMessage } from '../../services/auth-errors';
@@ -23,13 +20,10 @@ import { ProfileService } from '../../services/profile.service';
   imports: [
     FormsModule,
     IonContent,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
-    IonItem,
     IonInput,
     IonButton,
-    IonText,
+    IonSpinner,
+    IonInputPasswordToggle,
   ],
 })
 export class LoginPage {
@@ -43,7 +37,29 @@ export class LoginPage {
   password = '';
   passwordConfirm = '';
   error = signal<string | null>(null);
+  info = signal<string | null>(null);
   loading = signal(false);
+
+  switchMode(mode: 'login' | 'register'): void {
+    this.mode = mode;
+    this.error.set(null);
+    this.info.set(null);
+  }
+
+  async resetPassword(): Promise<void> {
+    this.info.set(null);
+    if (!/^\S+@\S+\.\S+$/.test(this.email.trim())) {
+      this.error.set('Zadej platný e-mail.');
+      return;
+    }
+    this.error.set(null);
+    try {
+      await this.auth.resetPassword(this.email);
+      this.info.set('Poslali jsme ti e-mail s odkazem na obnovení hesla.');
+    } catch (error) {
+      this.error.set(authErrorMessage(error));
+    }
+  }
 
   validate(): string | null {
     if (!/^\S+@\S+\.\S+$/.test(this.email.trim())) {

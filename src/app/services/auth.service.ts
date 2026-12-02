@@ -8,6 +8,7 @@ import {
   indexedDBLocalPersistence,
   initializeAuth,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
@@ -66,6 +67,10 @@ export class AuthService {
       await updateProfile(credential.user, { displayName: name });
     }
     await this.applyUser(credential.user);
+  }
+
+  async resetPassword(email: string): Promise<void> {
+    await sendPasswordResetEmail(this.requireAuth(), email.trim());
   }
 
   async logout(): Promise<void> {

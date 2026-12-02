@@ -1,58 +1,61 @@
-.login-content {
-  --background: linear-gradient(160deg, #2a1480 0%, #5a2fd0 55%, #8a5cf0 100%);
-}
-
-.login-wrapper {
-  box-sizing: border-box;
+.login {
   display: flex;
-  min-height: 100vh;
-  max-width: 420px;
+  box-sizing: border-box;
+  min-height: 100%;
+  max-width: 400px;
   margin: 0 auto;
-  padding: calc(24px + env(safe-area-inset-top)) 20px 24px;
   flex-direction: column;
   justify-content: center;
-}
-
-.brand {
-  margin-bottom: 28px;
-  color: #fff;
+  gap: 14px;
   text-align: center;
-
-  h1 {
-    margin: 0;
-    color: var(--casino-gold);
-    font-size: 44px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-
-  p {
-    margin: 6px 0 0;
-    opacity: 0.85;
-  }
 }
 
-.login-card {
-  padding: 20px 16px;
+.logo {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto;
   border-radius: 20px;
-  background: var(--ion-background-color, #fff);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
 
-  ion-segment {
-    margin-bottom: 12px;
-  }
+h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+}
 
-  ion-item {
-    --background: transparent;
-  }
-
-  ion-button {
-    margin-top: 18px;
-  }
+.subtitle {
+  margin: -8px 0 6px;
+  color: var(--ion-color-medium);
 }
 
 .message {
-  margin: 12px 4px 0;
+  margin: 0;
   font-size: 14px;
-  text-align: center;
+  color: var(--ion-color-medium);
+
+  &.error {
+    color: var(--ion-color-danger);
+  }
+
+  &.info {
+    color: var(--ion-color-success);
+  }
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+
+  button {
+    padding: 6px;
+    border: 0;
+    background: none;
+    color: var(--ion-color-primary);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  button:only-child {
+    margin: 0 auto;
+  }
 }

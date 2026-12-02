@@ -1,68 +1,77 @@
-<ion-content class="login-content">
-  <div class="login-wrapper">
-    <div class="brand">
-      <h1>Casino</h1>
-      <p>Hraj o virtuální kredity</p>
+<ion-content class="ion-padding">
+  <form class="login" (ngSubmit)="submit()" novalidate>
+    <img class="logo" src="assets/icon/app-icon.svg" alt="Casino" />
+    <h1>Casino</h1>
+    <p class="subtitle">{{ mode === 'login' ? 'Přihlas se do svého účtu' : 'Vytvoř si nový účet' }}</p>
+
+    @if (mode === 'register') {
+    <ion-input
+      fill="outline"
+      label="Jméno"
+      labelPlacement="floating"
+      autocomplete="nickname"
+      name="name"
+      [(ngModel)]="name"
+    ></ion-input>
+    }
+
+    <ion-input
+      fill="outline"
+      label="E-mail"
+      labelPlacement="floating"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      name="email"
+      [(ngModel)]="email"
+    ></ion-input>
+
+    <ion-input
+      fill="outline"
+      label="Heslo"
+      labelPlacement="floating"
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+    >
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+
+    @if (mode === 'register') {
+    <ion-input
+      fill="outline"
+      label="Heslo znovu"
+      labelPlacement="floating"
+      type="password"
+      name="passwordConfirm"
+      [(ngModel)]="passwordConfirm"
+    ></ion-input>
+    }
+
+    @if (error()) {
+    <p class="message error">{{ error() }}</p>
+    }
+    @if (info()) {
+    <p class="message info">{{ info() }}</p>
+    }
+
+    <ion-button type="submit" expand="block" [disabled]="loading()">
+      @if (loading()) {
+      <ion-spinner name="crescent"></ion-spinner>
+      } @else if (mode === 'login') { Přihlásit se } @else { Vytvořit účet }
+    </ion-button>
+
+    <div class="links">
+      @if (mode === 'login') {
+      <button type="button" (click)="resetPassword()">Zapomenuté heslo?</button>
+      <button type="button" (click)="switchMode('register')">Vytvořit účet</button>
+      } @else {
+      <button type="button" (click)="switchMode('login')">Už mám účet</button>
+      }
     </div>
 
-    <div class="login-card">
-      <ion-segment [(ngModel)]="mode" (ionChange)="error.set(null)">
-        <ion-segment-button value="login"><ion-label>Přihlášení</ion-label></ion-segment-button>
-        <ion-segment-button value="register"><ion-label>Registrace</ion-label></ion-segment-button>
-      </ion-segment>
-
-      @if (mode === 'register') {
-      <ion-item>
-        <ion-input
-          label="Jméno"
-          labelPlacement="stacked"
-          autocomplete="nickname"
-          [(ngModel)]="name"
-        ></ion-input>
-      </ion-item>
-      }
-      <ion-item>
-        <ion-input
-          label="E-mail"
-          labelPlacement="stacked"
-          type="email"
-          inputmode="email"
-          autocomplete="email"
-          [(ngModel)]="email"
-        ></ion-input>
-      </ion-item>
-      <ion-item>
-        <ion-input
-          label="Heslo"
-          labelPlacement="stacked"
-          type="password"
-          [(ngModel)]="password"
-        ></ion-input>
-      </ion-item>
-      @if (mode === 'register') {
-      <ion-item>
-        <ion-input
-          label="Heslo znovu"
-          labelPlacement="stacked"
-          type="password"
-          [(ngModel)]="passwordConfirm"
-        ></ion-input>
-      </ion-item>
-      }
-
-      @if (error()) {
-      <ion-text color="danger"><p class="message">{{ error() }}</p></ion-text>
-      }
-
-      <ion-button expand="block" [disabled]="loading()" (click)="submit()">
-        @if (loading()) { Čekej… } @else if (mode === 'login') { Přihlásit se } @else { Vytvořit účet }
-      </ion-button>
-
-      @if (!auth.configured) {
-      <ion-text color="medium">
-        <p class="message">Firebase zatím není nastavený (src/environments/firebase.config.ts).</p>
-      </ion-text>
-      }
-    </div>
-  </div>
+    @if (!auth.configured) {
+    <p class="message">Firebase zatím není nastavený (src/environments/firebase.config.ts).</p>
+    }
+  </form>
 </ion-content>

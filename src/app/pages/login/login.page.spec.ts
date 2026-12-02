@@ -29,6 +29,14 @@ describe('LoginPage', () => {
     expect(page.error()).toBe('Zadej platný e-mail.');
   });
 
+  it('obnovení hesla vyžaduje platný e-mail', async () => {
+    page.email = 'neni-email';
+
+    await page.resetPassword();
+
+    expect(page.error()).toBe('Zadej platný e-mail.');
+  });
+
   it('odmítne příliš krátké heslo', async () => {
     page.email = 'hrac@example.com';
     page.password = '123';

@@ -1,3 +1,9 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
+  @if (!authReady()) {
+  <div class="splash">
+    <img src="assets/icon/app-icon.svg" alt="Casino" />
+    <ion-spinner name="crescent" color="light"></ion-spinner>
+  </div>
+  }
 </ion-app>
