@@ -8,10 +8,13 @@ export function authErrorMessage(error: unknown): string {
   switch (code) {
     case 'auth/invalid-email':
       return 'Neplatný e-mail.';
+    case 'auth/missing-email':
+      return 'Zadej e-mail.';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
-    case 'auth/user-not-found':
       return 'Špatný e-mail nebo heslo.';
+    case 'auth/user-not-found':
+      return 'Účet s tímto e-mailem neexistuje.';
     case 'auth/email-already-in-use':
       return 'Účet s tímto e-mailem už existuje.';
     case 'auth/weak-password':
