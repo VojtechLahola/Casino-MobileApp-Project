@@ -1,5 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { Preferences } from '@capacitor/preferences';
+import { Subject } from 'rxjs';
 
 import type { GameName, GameRecord } from '../models/game-record.model';
 
@@ -15,6 +16,9 @@ export const TOP_UP_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 export class WalletService {
   balance = signal(START_BALANCE);
   history = signal<GameRecord[]>([]);
+  /** Vyvolá se po dohrání každé hry (využívá ho žebříček). */
+  readonly gameFinished = new Subject<GameRecord>();
+
   /** Čas posledního doplnění kreditů (ms od epochy) nebo null. */
   lastTopUp = signal<number | null>(null);
 
@@ -69,6 +73,7 @@ export class WalletService {
       date: new Date().toISOString(),
     };
     this.history.set([record, ...this.history()]);
+    this.gameFinished.next(record);
 
     await this.saveBalance();
     await this.saveHistory();

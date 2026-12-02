@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { gameControllerOutline, timeOutline, personOutline } from 'ionicons/icons';
+import { gameControllerOutline, timeOutline, personOutline, trophyOutline } from 'ionicons/icons';
 
-/** Spodní lišta se třemi záložkami: Hry, Historie, Profil. */
+/** Spodní lišta se čtyřmi záložkami: Hry, Žebříček, Historie, Profil. */
 @Component({
   selector: 'app-tabs',
   templateUrl: 'tabs.page.html',
@@ -11,6 +11,6 @@ import { gameControllerOutline, timeOutline, personOutline } from 'ionicons/icon
 })
 export class TabsPage {
   constructor() {
-    addIcons({ gameControllerOutline, timeOutline, personOutline });
+    addIcons({ gameControllerOutline, timeOutline, personOutline, trophyOutline });
   }
 }

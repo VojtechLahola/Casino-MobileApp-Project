@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Žebříček</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($any($event))">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <p class="intro">Hráči s nejvyšší čistou výhrou (výplaty minus sázky).</p>
+
+  @if (loading() && entries().length === 0) {
+  <div class="state"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else if (error()) {
+  <p class="state">Žebříček se nepodařilo načíst. Zkontroluj připojení a nastavení Firestore.</p>
+  } @else if (entries().length === 0) {
+  <p class="state">Zatím nikdo nehrál. Buď první!</p>
+  } @else {
+  <ol class="board">
+    @for (entry of entries(); track entry.uid; let i = $index) {
+    <li class="row" [class.me]="entry.uid === me()">
+      <span class="rank" [class]="'rank rank-' + (i < 3 ? i + 1 : 'n')">{{ i + 1 }}</span>
+      <span class="who">
+        <strong>{{ entry.name }}</strong>
+        <small>{{ entry.games }} her</small>
+      </span>
+      <span class="won" [class.neg]="entry.totalWon < 0">
+        {{ entry.totalWon > 0 ? '+' : '' }}{{ entry.totalWon }}
+      </span>
+    </li>
+    }
+  </ol>
+  }
+</ion-content>
