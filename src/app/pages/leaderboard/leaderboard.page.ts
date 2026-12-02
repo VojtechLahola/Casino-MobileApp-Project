@@ -9,13 +9,14 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { type LeaderboardEntry, LeaderboardService } from '../../services/leaderboard.service';
 
 @Component({
   selector: 'app-leaderboard',
   templateUrl: 'leaderboard.page.html',
   styleUrls: ['leaderboard.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonRefresher, IonRefresherContent, IonSpinner],
+  imports: [TranslatePipe, IonHeader, IonToolbar, IonTitle, IonContent, IonRefresher, IonRefresherContent, IonSpinner],
 })
 export class LeaderboardPage {
   private leaderboard = inject(LeaderboardService);

@@ -1,14 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import {
-  IonContent,
-  IonInput,
-  IonButton,
-  IonSpinner,
-  IonInputPasswordToggle,
-} from '@ionic/angular';
+import { IonContent, IonInput, IonButton, IonSpinner, IonInputPasswordToggle } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { authErrorMessage } from '../../services/auth-errors';
 import { AuthService } from '../../services/auth.service';
 import { ProfileService } from '../../services/profile.service';
@@ -17,14 +12,7 @@ import { ProfileService } from '../../services/profile.service';
   selector: 'app-login',
   templateUrl: 'login.page.html',
   styleUrls: ['login.page.scss'],
-  imports: [
-    FormsModule,
-    IonContent,
-    IonInput,
-    IonButton,
-    IonSpinner,
-    IonInputPasswordToggle,
-  ],
+  imports: [FormsModule, TranslatePipe, IonContent, IonInput, IonButton, IonSpinner, IonInputPasswordToggle],
 })
 export class LoginPage {
   auth = inject(AuthService);

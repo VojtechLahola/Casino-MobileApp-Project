@@ -16,6 +16,8 @@ describe('SettingsPage', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Vzhled');
     expect(text).toContain('Účet');
+    expect(text).toContain('Čeština');
+    expect(text).toContain('English');
     expect(text).toContain('Oznámení');
     expect(text).toContain('Brzy');
   });

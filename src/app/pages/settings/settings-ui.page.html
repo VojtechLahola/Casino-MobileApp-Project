@@ -1,15 +1,15 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/settings"></ion-back-button></ion-buttons>
-    <ion-title>Vzhled</ion-title>
+    <ion-title>{{ 'Vzhled' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   <ion-segment [value]="theme.mode()" (ionChange)="setTheme($event.detail.value)">
-    <ion-segment-button value="system"><ion-label>Systém</ion-label></ion-segment-button>
-    <ion-segment-button value="light"><ion-label>Světlý</ion-label></ion-segment-button>
-    <ion-segment-button value="dark"><ion-label>Tmavý</ion-label></ion-segment-button>
+    <ion-segment-button value="system"><ion-label>{{ 'Systém' | translate }}</ion-label></ion-segment-button>
+    <ion-segment-button value="light"><ion-label>{{ 'Světlý' | translate }}</ion-label></ion-segment-button>
+    <ion-segment-button value="dark"><ion-label>{{ 'Tmavý' | translate }}</ion-label></ion-segment-button>
   </ion-segment>
-  <p class="hint">Systém se řídí nastavením telefonu. Volba se pamatuje i po zavření aplikace.</p>
+  <p class="hint">{{ 'Systém se řídí nastavením telefonu. Volba se pamatuje i po zavření aplikace.' | translate }}</p>
 </ion-content>

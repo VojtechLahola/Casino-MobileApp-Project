@@ -1,25 +1,38 @@
 <ion-header>
   <ion-toolbar color="primary">
-    <ion-title>Nastavení</ion-title>
+    <ion-title>{{ 'Nastavení' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
   <ion-list [inset]="true">
-    @for (section of sections; track section.title) {
-    @if (section.link) {
+    @for (section of sections; track section.title) { @if (section.title === 'Jazyk') {
+    <ion-item lines="full">
+      <ion-icon slot="start" [name]="section.icon"></ion-icon>
+      <ion-label>{{ section.title | translate }}</ion-label>
+      <ion-select
+        slot="end"
+        [value]="language.language()"
+        (ionChange)="setLanguage($event.detail.value)"
+        interface="popover"
+        [attr.aria-label]="'Jazyk' | translate"
+      >
+        <ion-select-option value="cs">Čeština</ion-select-option>
+        <ion-select-option value="en">English</ion-select-option>
+      </ion-select>
+    </ion-item>
+    } @else if (section.link) {
     <ion-item [routerLink]="section.link" detail="false" lines="full">
       <ion-icon slot="start" [name]="section.icon"></ion-icon>
-      <ion-label>{{ section.title }}</ion-label>
+      <ion-label>{{ section.title | translate }}</ion-label>
       <ion-icon slot="end" name="chevron-forward" class="chevron"></ion-icon>
     </ion-item>
     } @else {
     <ion-item [disabled]="true" lines="full">
       <ion-icon slot="start" [name]="section.icon"></ion-icon>
-      <ion-label>{{ section.title }}</ion-label>
-      <ion-note slot="end">Brzy</ion-note>
+      <ion-label>{{ section.title | translate }}</ion-label>
+      <ion-note slot="end">{{ 'Brzy' | translate }}</ion-note>
     </ion-item>
-    }
-    }
+    } }
   </ion-list>
 </ion-content>

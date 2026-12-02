@@ -1,36 +1,41 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/games"></ion-back-button></ion-buttons>
-    <ion-title>Kostky</ion-title>
+    <ion-title>{{ 'Kostky' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Zůstatek: <strong>{{ wallet.balance() }}</strong></p>
+  <p>{{ 'Zůstatek:' | translate }} <strong>{{ wallet.balance() }}</strong></p>
 
   <ion-item>
-    <ion-input label="Sázka" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
+    <ion-input [label]="'Sázka' | translate" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
   </ion-item>
 
   <ion-segment [(ngModel)]="direction" class="ion-margin-vertical">
-    <ion-segment-button value="under"><ion-label>Pod cílem</ion-label></ion-segment-button>
-    <ion-segment-button value="over"><ion-label>Nad cílem</ion-label></ion-segment-button>
+    <ion-segment-button value="under"><ion-label>{{ 'Pod cílem' | translate }}</ion-label></ion-segment-button>
+    <ion-segment-button value="over"><ion-label>{{ 'Nad cílem' | translate }}</ion-label></ion-segment-button>
   </ion-segment>
 
   <ion-item>
-    <ion-range label="Cíl: {{ target }}" [min]="2" [max]="98" [(ngModel)]="target"></ion-range>
+    <ion-range
+      [label]="'Cíl: {target}' | translate: { target: target }"
+      [min]="2"
+      [max]="98"
+      [(ngModel)]="target"
+    ></ion-range>
   </ion-item>
 
   <p>
-    Šance na výhru: {{ games.diceWinChance(target, under) * 100 | number: '1.0-0' }} %, násobitel: {{
-    games.diceMultiplier(target, under) }}×
+    {{ 'Šance na výhru:' | translate }} {{ games.diceWinChance(target, under) * 100 | number: '1.0-0' }} %, {{
+    'Násobitel:' | translate }} {{ games.diceMultiplier(target, under) }}×
   </p>
 
-  <ion-button expand="block" (click)="roll()">Hodit kostkou</ion-button>
+  <ion-button expand="block" (click)="roll()">{{ 'Hodit kostkou' | translate }}</ion-button>
 
   @if (error) {
-  <ion-text color="danger"><p>{{ error }}</p></ion-text>
+  <ion-text color="danger"><p>{{ error | translate }}</p></ion-text>
   } @if (result) {
-  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result }}</h2></ion-text>
+  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result | translate }}</h2></ion-text>
   }
 </ion-content>

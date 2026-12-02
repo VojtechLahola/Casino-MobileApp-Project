@@ -15,6 +15,7 @@ import {
   IonLabel,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
@@ -25,6 +26,7 @@ import { WalletService } from '../../services/wallet.service';
   templateUrl: 'wheel.page.html',
   imports: [
     FormsModule,
+    TranslatePipe,
     IonHeader,
     IonToolbar,
     IonTitle,

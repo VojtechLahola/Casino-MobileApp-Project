@@ -11,6 +11,7 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
+import { LanguageService } from './app/services/language.service';
 import { LeaderboardService } from './app/services/leaderboard.service';
 import { ProfileService } from './app/services/profile.service';
 import { ThemeService } from './app/services/theme.service';
@@ -25,7 +26,7 @@ bootstrapApplication(AppComponent, {
       const wallet = inject(WalletService);
       const profile = inject(ProfileService);
       inject(LeaderboardService);
-      return Promise.all([wallet.load(), profile.load(), inject(ThemeService).load()]);
+      return Promise.all([wallet.load(), profile.load(), inject(ThemeService).load(), inject(LanguageService).load()]);
     }),
   ],
 });

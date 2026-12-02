@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar color="primary">
-    <ion-title>Profil</ion-title>
+    <ion-title>{{ 'Profil' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -8,7 +8,7 @@
   <div class="center">
     <ion-avatar class="avatar" routerLink="/tabs/settings/account">
       @if (profile.photo()) {
-      <img [src]="profile.photo()" alt="Profilová fotka" />
+      <img [src]="profile.photo()" [alt]="'Profilová fotka' | translate" />
       } @else {
       <div class="placeholder">{{ profile.name().charAt(0) }}</div>
       }
@@ -19,42 +19,36 @@
     } @if (auth.role() !== 'player') {
     <span class="role-badge">{{ auth.role() === 'admin' ? 'Admin' : 'Tester' }}</span>
     }
-    <p>Zůstatek: <strong>{{ wallet.balance() }}</strong> kreditů</p>
+    <p>{{ 'Zůstatek:' | translate }} <strong>{{ wallet.balance() }}</strong> {{ 'kreditů' | translate }}</p>
   </div>
 
-  <ion-button
-    expand="block"
-    color="success"
-    class="ion-margin-top"
-    [disabled]="!canTopUp()"
-    (click)="addCredits()"
-  >
+  <ion-button expand="block" color="success" class="ion-margin-top" [disabled]="!canTopUp()" (click)="addCredits()">
     {{ topUpLabel() }}
   </ion-button>
 
   @if (auth.role() === 'admin') {
   <div class="admin-panel">
-    <h3>Administrace</h3>
+    <h3>{{ 'Administrace' | translate }}</h3>
     <ion-item>
       <ion-input
-        label="Nový zůstatek"
+        [label]="'Nový zůstatek' | translate"
         labelPlacement="stacked"
         type="number"
         [(ngModel)]="adminBalance"
       ></ion-input>
     </ion-item>
-    <ion-button expand="block" (click)="adminSetBalance()">Nastavit zůstatek</ion-button>
+    <ion-button expand="block" (click)="adminSetBalance()">{{ 'Nastavit zůstatek' | translate }}</ion-button>
     <ion-button expand="block" color="danger" fill="outline" (click)="adminClearHistory()">
-      Smazat historii her
+      {{ 'Smazat historii her' | translate }}
     </ion-button>
   </div>
   }
 
   <ion-button expand="block" color="medium" fill="outline" class="ion-margin-top" (click)="logout()">
-    Odhlásit se
+    {{ 'Odhlásit se' | translate }}
   </ion-button>
 
   @if (message()) {
-  <ion-text color="medium"><p class="center">{{ message() }}</p></ion-text>
+  <ion-text color="medium"><p class="center">{{ message()! | translate }}</p></ion-text>
   }
 </ion-content>

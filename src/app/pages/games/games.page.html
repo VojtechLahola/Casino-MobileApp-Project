@@ -5,29 +5,29 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p class="greeting">Ahoj, {{ profile.name() }}</p>
+  <p class="greeting">{{ 'Ahoj,' | translate }} {{ profile.name() }}</p>
 
   <section class="balance">
-    <span class="label">Zůstatek</span>
-    <h2><strong>{{ wallet.balance() }}</strong> kreditů</h2>
+    <span class="label">{{ 'Zůstatek' | translate }}</span>
+    <h2><strong>{{ wallet.balance() }}</strong> {{ 'kreditů' | translate }}</h2>
   </section>
 
-  <h3 class="section-title">Hry</h3>
+  <h3 class="section-title">{{ 'Hry' | translate }}</h3>
   <div class="grid">
     @for (game of games; track game.name) {
     <a class="tile" [routerLink]="game.link">
       <ion-icon [name]="game.icon"></ion-icon>
-      <strong>{{ game.name }}</strong>
-      <span>{{ game.description }}</span>
+      <strong>{{ game.name | translate }}</strong>
+      <span>{{ game.description | translate }}</span>
     </a>
     }
   </div>
 
   <a class="row" routerLink="/tabs/leaderboard">
     <ion-icon name="trophy-outline"></ion-icon>
-    <span>Žebříček nejlepších hráčů</span>
+    <span>{{ 'Žebříček nejlepších hráčů' | translate }}</span>
     <ion-icon name="chevron-forward"></ion-icon>
   </a>
 
-  <p class="note">Hraje se pouze o virtuální kredity.</p>
+  <p class="note">{{ 'Hraje se pouze o virtuální kredity.' | translate }}</p>
 </ion-content>

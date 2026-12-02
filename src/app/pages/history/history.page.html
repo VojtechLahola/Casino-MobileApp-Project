@@ -1,33 +1,35 @@
 <ion-header>
   <ion-toolbar color="primary">
-    <ion-title>Historie</ion-title>
+    <ion-title>{{ 'Historie' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   <p>
-    Odehráno her: <strong>{{ wallet.history().length }}</strong><br />
-    Celkový zisk: <strong>{{ totalProfit().toFixed(2) }}</strong>
+    {{ 'Odehráno her:' | translate }} <strong>{{ wallet.history().length }}</strong><br />
+    {{ 'Celkový zisk:' | translate }} <strong>{{ totalProfit().toFixed(2) }}</strong>
   </p>
 
   <ion-list>
     @for (record of wallet.history(); track record.date) {
     <ion-item>
       <ion-label>
-        <h2>{{ record.game }}</h2>
-        <p>{{ record.detail }}</p>
-        <p>{{ record.date | date: 'd. M. y H:mm' }}</p>
+        <h2>{{ record.game | translate }}</h2>
+        <p>{{ record.detail | translate }}</p>
+        <p>{{ record.date | date: language.language() === 'en' ? 'M/d/y h:mm a' : 'd. M. y H:mm' }}</p>
       </ion-label>
       <ion-note slot="end" [color]="record.payout > record.bet ? 'success' : 'danger'">
         {{ record.payout - record.bet > 0 ? '+' : '' }}{{ (record.payout - record.bet).toFixed(2) }}
       </ion-note>
     </ion-item>
     } @empty {
-    <p>Zatím jsi nehrál žádnou hru.</p>
+    <p>{{ 'Zatím jsi nehrál žádnou hru.' | translate }}</p>
     }
   </ion-list>
 
   @if (wallet.history().length > 0) {
-  <ion-button expand="block" color="danger" fill="outline" (click)="clear()">Smazat historii</ion-button>
+  <ion-button expand="block" color="danger" fill="outline" (click)="clear()"
+    >{{ 'Smazat historii' | translate }}</ion-button
+  >
   }
 </ion-content>

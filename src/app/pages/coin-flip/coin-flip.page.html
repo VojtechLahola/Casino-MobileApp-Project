@@ -1,27 +1,27 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/games"></ion-back-button></ion-buttons>
-    <ion-title>Coin Flip</ion-title>
+    <ion-title>{{ 'Coin Flip' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Zůstatek: <strong>{{ wallet.balance() }}</strong></p>
+  <p>{{ 'Zůstatek:' | translate }} <strong>{{ wallet.balance() }}</strong></p>
 
   <ion-item>
-    <ion-input label="Sázka" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
+    <ion-input [label]="'Sázka' | translate" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
   </ion-item>
 
   <ion-segment [(ngModel)]="choice" class="ion-margin-vertical">
-    <ion-segment-button value="Panna"><ion-label>Panna</ion-label></ion-segment-button>
-    <ion-segment-button value="Orel"><ion-label>Orel</ion-label></ion-segment-button>
+    <ion-segment-button value="Panna"><ion-label>{{ 'Panna' | translate }}</ion-label></ion-segment-button>
+    <ion-segment-button value="Orel"><ion-label>{{ 'Orel' | translate }}</ion-label></ion-segment-button>
   </ion-segment>
 
-  <ion-button expand="block" (click)="play()">Hodit mincí</ion-button>
+  <ion-button expand="block" (click)="play()">{{ 'Hodit mincí' | translate }}</ion-button>
 
   @if (error) {
-  <ion-text color="danger"><p>{{ error }}</p></ion-text>
+  <ion-text color="danger"><p>{{ error | translate }}</p></ion-text>
   } @if (result) {
-  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result }}</h2></ion-text>
+  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result | translate }}</h2></ion-text>
   }
 </ion-content>

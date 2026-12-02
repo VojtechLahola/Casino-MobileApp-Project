@@ -11,6 +11,7 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { type ThemeMode, ThemeService } from '../../services/theme.service';
 
 @Component({
@@ -18,6 +19,7 @@ import { type ThemeMode, ThemeService } from '../../services/theme.service';
   templateUrl: 'settings-ui.page.html',
   styleUrls: ['settings.page.scss'],
   imports: [
+    TranslatePipe,
     IonHeader,
     IonToolbar,
     IonButtons,

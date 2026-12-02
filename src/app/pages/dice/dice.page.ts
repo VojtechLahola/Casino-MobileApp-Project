@@ -18,6 +18,7 @@ import {
   IonRange,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
@@ -28,6 +29,7 @@ import { WalletService } from '../../services/wallet.service';
   imports: [
     DecimalPipe,
     FormsModule,
+    TranslatePipe,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -76,7 +78,7 @@ export class DicePage {
       multiplier,
       `Padlo ${roll} (${sign} ${this.target})`,
     );
-    this.result = `Padlo ${roll}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+    this.result = `Padlo ${roll}. ${this.win ? `Výhra ${payout} kreditů!` : 'Prohra.'}`;
     this.cdr.markForCheck();
     await this.feedback.gameResult(this.win);
   }

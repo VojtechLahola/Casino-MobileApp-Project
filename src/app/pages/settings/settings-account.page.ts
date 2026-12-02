@@ -13,6 +13,7 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { type PhotoSource, ProfileService } from '../../services/profile.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -22,6 +23,7 @@ import { WalletService } from '../../services/wallet.service';
   styleUrls: ['settings.page.scss', 'settings-account.page.scss'],
   imports: [
     FormsModule,
+    TranslatePipe,
     IonHeader,
     IonToolbar,
     IonButtons,
@@ -55,9 +57,7 @@ export class SettingsAccountPage {
         this.message.set('Profilová fotka uložena.');
       }
     } catch (error) {
-      this.message.set(
-        `Fotku se nepodařilo uložit: ${error instanceof Error ? error.message : String(error)}`,
-      );
+      this.message.set(`Fotku se nepodařilo uložit: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 

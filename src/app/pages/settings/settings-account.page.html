@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/settings"></ion-back-button></ion-buttons>
-    <ion-title>Účet</ion-title>
+    <ion-title>{{ 'Účet' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -9,48 +9,48 @@
   <div class="center">
     <ion-avatar class="avatar" (click)="takePhoto('camera')">
       @if (profile.photo()) {
-      <img [src]="profile.photo()" alt="Profilová fotka" />
+      <img [src]="profile.photo()" [alt]="'Profilová fotka' | translate" />
       } @else {
       <div class="placeholder">{{ profile.name().charAt(0) }}</div>
       }
     </ion-avatar>
   </div>
   <div class="row">
-    <ion-button fill="outline" (click)="takePhoto('camera')">Vyfotit</ion-button>
-    <ion-button fill="outline" (click)="takePhoto('gallery')">Z galerie</ion-button>
+    <ion-button fill="outline" (click)="takePhoto('camera')">{{ 'Vyfotit' | translate }}</ion-button>
+    <ion-button fill="outline" (click)="takePhoto('gallery')">{{ 'Z galerie' | translate }}</ion-button>
   </div>
   @if (profile.photo()) {
   <ion-button expand="block" fill="clear" color="medium" size="small" (click)="removePhoto()">
-    Odebrat fotku
+    {{ 'Odebrat fotku' | translate }}
   </ion-button>
   }
 
-  <h3 class="section-title">Jméno</h3>
-  <ion-input fill="outline" label="Jméno" labelPlacement="floating" [(ngModel)]="name"></ion-input>
-  <ion-button expand="block" (click)="saveName()">Uložit jméno</ion-button>
+  <h3 class="section-title">{{ 'Jméno' | translate }}</h3>
+  <ion-input fill="outline" [label]="'Jméno' | translate" labelPlacement="floating" [(ngModel)]="name"></ion-input>
+  <ion-button expand="block" (click)="saveName()">{{ 'Uložit jméno' | translate }}</ion-button>
 
-  <h3 class="section-title">Denní limit sázek</h3>
+  <h3 class="section-title">{{ 'Denní limit sázek' | translate }}</h3>
   <ion-input
     fill="outline"
-    label="Maximum za den (kredity)"
+    [label]="'Maximum za den (kredity)' | translate"
     labelPlacement="floating"
     type="number"
     inputmode="numeric"
     [(ngModel)]="limit"
   ></ion-input>
   <p class="hint">
-    @if (wallet.dailyLimit() !== null) { Dnes vsazeno {{ wallet.betTodayTotal() }} z {{ wallet.dailyLimit() }} kreditů. }
-    @else { Limit není nastaven. }
-    O půlnoci se počítání vynuluje.
+    @if (wallet.dailyLimit() !== null) { {{ 'Dnes vsazeno {bet} z {limit} kreditů.' | translate: { bet:
+    wallet.betTodayTotal(), limit: wallet.dailyLimit() ?? 0 } }} } @else { {{ 'Limit není nastaven.' | translate }} } {{
+    'O půlnoci se počítání vynuluje.' | translate }}
   </p>
   <div class="row">
-    <ion-button (click)="saveLimit()">Uložit limit</ion-button>
+    <ion-button (click)="saveLimit()">{{ 'Uložit limit' | translate }}</ion-button>
     <ion-button fill="outline" color="medium" [disabled]="wallet.dailyLimit() === null" (click)="clearLimit()">
-      Zrušit limit
+      {{ 'Zrušit limit' | translate }}
     </ion-button>
   </div>
 
   @if (message()) {
-  <ion-text color="medium"><p class="center">{{ message() }}</p></ion-text>
+  <ion-text color="medium"><p class="center">{{ message()! | translate }}</p></ion-text>
   }
 </ion-content>

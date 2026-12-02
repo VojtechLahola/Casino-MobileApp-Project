@@ -1,34 +1,41 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/games"></ion-back-button></ion-buttons>
-    <ion-title>Miny</ion-title>
+    <ion-title>{{ 'Miny' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Zůstatek: <strong>{{ wallet.balance() }}</strong></p>
+  <p>{{ 'Zůstatek:' | translate }} <strong>{{ wallet.balance() }}</strong></p>
 
   @if (!playing) {
   <ion-item>
-    <ion-input label="Sázka" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
+    <ion-input [label]="'Sázka' | translate" labelPlacement="stacked" type="number" [(ngModel)]="bet"></ion-input>
   </ion-item>
   <ion-item>
-    <ion-input label="Počet min (1–24)" labelPlacement="stacked" type="number" [(ngModel)]="mineCount"></ion-input>
+    <ion-input
+      [label]="'Počet min (1–24)' | translate"
+      labelPlacement="stacked"
+      type="number"
+      [(ngModel)]="mineCount"
+    ></ion-input>
   </ion-item>
-  <ion-button expand="block" class="ion-margin-top" (click)="start()">Začít hru</ion-button>
+  <ion-button expand="block" class="ion-margin-top" (click)="start()">{{ 'Začít hru' | translate }}</ion-button>
+  } @else { @if (revealed.length > 0) {
+  <p>
+    {{ 'Násobitel:' | translate }} <strong>{{ multiplier }}×</strong> – {{ 'Možná výhra' | translate }} {{
+    games.round(bet * multiplier) }}
+  </p>
   } @else {
-  @if (revealed.length > 0) {
-  <p>Násobitel: <strong>{{ multiplier }}×</strong> – možná výhra {{ games.round(bet * multiplier) }}</p>
-  } @else {
-  <p>Odkryj první políčko.</p>
+  <p>{{ 'Odkryj první políčko.' | translate }}</p>
   }
   <ion-button expand="block" color="success" [disabled]="revealed.length === 0" (click)="cashOut()">
-    Vybrat výhru
+    {{ 'Vybrat výhru' | translate }}
   </ion-button>
   } @if (error) {
-  <ion-text color="danger"><p>{{ error }}</p></ion-text>
+  <ion-text color="danger"><p>{{ error | translate }}</p></ion-text>
   } @if (result) {
-  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result }}</h2></ion-text>
+  <ion-text [color]="win ? 'success' : 'danger'"><h2>{{ result | translate }}</h2></ion-text>
   }
 
   <div class="grid">

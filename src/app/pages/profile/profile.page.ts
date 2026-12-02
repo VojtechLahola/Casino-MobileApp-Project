@@ -13,7 +13,9 @@ import {
   IonText,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { AuthService } from '../../services/auth.service';
+import { LanguageService } from '../../services/language.service';
 import { ProfileService } from '../../services/profile.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -24,6 +26,7 @@ import { WalletService } from '../../services/wallet.service';
   imports: [
     FormsModule,
     RouterLink,
+    TranslatePipe,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -39,6 +42,7 @@ export class ProfilePage {
   profile = inject(ProfileService);
   wallet = inject(WalletService);
   auth = inject(AuthService);
+  private language = inject(LanguageService);
   private router = inject(Router);
 
   message = signal<string | null>(null);
@@ -50,9 +54,12 @@ export class ProfilePage {
 
   topUpLabel = computed(() => {
     const next = this.wallet.nextTopUpAt(this.now());
-    if (next === null) return 'Doplnit 1000 kreditů';
+    if (next === null) return this.language.translate('Doplnit 1000 kreditů');
     const minutes = Math.max(1, Math.ceil((next - this.now()) / 60_000));
-    return `Další doplnění za ${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+    return this.language.translate('Další doplnění za {hours} h {minutes} min', {
+      hours: Math.floor(minutes / 60),
+      minutes: minutes % 60,
+    });
   });
   canTopUp = computed(() => this.wallet.nextTopUpAt(this.now()) === null);
 

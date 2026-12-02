@@ -1,6 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonContent, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonTitle, IonToolbar } from '@ionic/angular';
+import {
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+  IonSelect,
+  IonSelectOption,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   chevronForward,
@@ -13,6 +25,9 @@ import {
   volumeHighOutline,
 } from 'ionicons/icons';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
+import { LanguageService } from '../../services/language.service';
+
 interface SettingsSection {
   title: string;
   icon: string;
@@ -24,9 +39,25 @@ interface SettingsSection {
   selector: 'app-settings',
   templateUrl: 'settings.page.html',
   styleUrls: ['settings.page.scss'],
-  imports: [RouterLink, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonLabel, IonNote],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonList,
+    IonItem,
+    IonIcon,
+    IonLabel,
+    IonNote,
+    IonSelect,
+    IonSelectOption,
+  ],
 })
 export class SettingsPage {
+  readonly language = inject(LanguageService);
+
   /** Seznam sekcí – novou zprovozníš doplněním `link` a vytvořením stránky. */
   sections: SettingsSection[] = [
     { title: 'Vzhled', icon: 'color-palette-outline', link: '/tabs/settings/ui' },
@@ -49,5 +80,11 @@ export class SettingsPage {
       shieldCheckmarkOutline,
       volumeHighOutline,
     });
+  }
+
+  setLanguage(value: unknown): void {
+    if (value === 'cs' || value === 'en') {
+      void this.language.setLanguage(value);
+    }
   }
 }

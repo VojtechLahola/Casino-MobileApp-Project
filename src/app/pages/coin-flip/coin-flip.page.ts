@@ -16,6 +16,7 @@ import {
   IonText,
 } from '@ionic/angular';
 
+import { TranslatePipe } from '../../pipes/translate.pipe';
 import { FeedbackService } from '../../services/feedback.service';
 import { GamesService } from '../../services/games.service';
 import { WalletService } from '../../services/wallet.service';
@@ -26,6 +27,7 @@ import { WalletService } from '../../services/wallet.service';
   templateUrl: 'coin-flip.page.html',
   imports: [
     FormsModule,
+    TranslatePipe,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -67,7 +69,7 @@ export class CoinFlipPage {
     const multiplier = this.win ? this.games.coinMultiplier : 0;
     const payout = await this.wallet.finishGame('Coin Flip', this.bet, multiplier, `Padl(a) ${landed}`);
 
-    this.result = `Padl(a) ${landed}. ${this.win ? 'Výhra ' + payout + ' kreditů!' : 'Prohra.'}`;
+    this.result = `Padl(a) ${landed}. ${this.win ? `Výhra ${payout} kreditů!` : 'Prohra.'}`;
     this.cdr.markForCheck();
     await this.feedback.gameResult(this.win);
   }
