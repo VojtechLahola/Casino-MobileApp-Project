@@ -23,10 +23,10 @@
 
 .tile.safe {
   background: var(--ion-color-success);
-  color: #fff;
+  color: var(--ion-color-success-contrast);
 }
 
 .tile.mine {
   background: var(--ion-color-danger);
-  color: #fff;
+  color: var(--ion-color-danger-contrast);
 }

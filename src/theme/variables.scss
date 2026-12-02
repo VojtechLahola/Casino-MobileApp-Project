@@ -9,3 +9,15 @@
   --ion-color-primary-shade: #5d36ca;
   --ion-color-primary-tint: #7950ec;
 }
+
+/* Světlejší fialová pro tmavý režim – tmavá by na #121212 měla slabý kontrast. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #a58bff;
+    --ion-color-primary-rgb: 165, 139, 255;
+    --ion-color-primary-contrast: #000000;
+    --ion-color-primary-contrast-rgb: 0, 0, 0;
+    --ion-color-primary-shade: #9179e0;
+    --ion-color-primary-tint: #ae96ff;
+  }
+}

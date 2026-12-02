@@ -60,7 +60,7 @@ ion-content {
 
 ion-button {
   --border-radius: 14px;
-  --box-shadow: 0 4px 12px rgba(106, 61, 232, 0.25);
+  --box-shadow: 0 4px 12px rgba(var(--ion-color-primary-rgb), 0.25);
   min-height: 48px;
   font-weight: 700;
   text-transform: none;
@@ -83,7 +83,7 @@ ion-list {
 }
 
 ion-segment {
-  --background: rgba(106, 61, 232, 0.08);
+  --background: rgba(var(--ion-color-primary-rgb), 0.12);
   border-radius: 14px;
 }
 
@@ -113,7 +113,7 @@ ion-tab-button {
 
 /* Seznam her jako karty */
 .game-list ion-item {
-  --background: var(--ion-item-background, #fff);
+  --background: var(--ion-item-background, var(--ion-background-color));
   margin-bottom: 12px;
   border-radius: var(--casino-radius);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
