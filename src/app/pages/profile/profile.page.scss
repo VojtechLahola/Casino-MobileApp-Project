@@ -25,3 +25,26 @@
   margin-top: -8px;
   color: var(--ion-color-medium);
 }
+
+.role-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--casino-gold);
+  color: #2a1480;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-panel {
+  margin-top: 20px;
+  padding: 12px;
+  border: 2px dashed var(--casino-gold);
+  border-radius: 16px;
+
+  h3 {
+    margin: 4px 4px 8px;
+    font-weight: 700;
+  }
+}

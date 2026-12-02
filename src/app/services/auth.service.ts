@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { initializeApp } from 'firebase/app';
 import {
   type Auth,
@@ -14,6 +14,9 @@ import {
 } from 'firebase/auth';
 
 import { firebaseConfig, isFirebaseConfigured } from '../../environments/firebase.config';
+import { START_BALANCE_BY_ROLE, roleForEmail } from '../models/user-role.model';
+
+import { WalletService } from './wallet.service';
 
 /**
  * Uživatelské účty přes Firebase Authentication (e-mail + heslo).
@@ -23,11 +26,13 @@ import { firebaseConfig, isFirebaseConfigured } from '../../environments/firebas
 export class AuthService {
   readonly configured = isFirebaseConfigured;
   readonly user = signal<User | null>(null);
+  readonly role = computed(() => roleForEmail(this.user()?.email));
 
   /** Splní se, jakmile Firebase zjistí, jestli je někdo přihlášený. */
   readonly ready: Promise<void>;
 
   private auth: Auth | null = null;
+  private wallet = inject(WalletService);
 
   constructor() {
     if (!this.configured) {
@@ -42,15 +47,14 @@ export class AuthService {
     this.auth = auth;
     this.ready = new Promise((resolve) => {
       onAuthStateChanged(auth, (user) => {
-        this.user.set(user);
-        resolve();
+        void this.applyUser(user).finally(resolve);
       });
     });
   }
 
   async login(email: string, password: string): Promise<void> {
     const credential = await signInWithEmailAndPassword(this.requireAuth(), email.trim(), password);
-    this.user.set(credential.user);
+    await this.applyUser(credential.user);
   }
 
   async register(name: string, email: string, password: string): Promise<void> {
@@ -59,14 +63,21 @@ export class AuthService {
     if (name) {
       await updateProfile(credential.user, { displayName: name });
     }
-    this.user.set(credential.user);
+    await this.applyUser(credential.user);
   }
 
   async logout(): Promise<void> {
     if (this.auth) {
       await signOut(this.auth);
     }
-    this.user.set(null);
+    await this.applyUser(null);
+  }
+
+  /** Nastaví přihlášeného uživatele a načte jeho vlastní peněženku. */
+  private async applyUser(user: User | null): Promise<void> {
+    this.user.set(user);
+    const startBalance = START_BALANCE_BY_ROLE[roleForEmail(user?.email)];
+    await this.wallet.load(user?.uid ?? null, startBalance);
   }
 
   private requireAuth(): Auth {

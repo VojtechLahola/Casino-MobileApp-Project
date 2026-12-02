@@ -12,13 +12,21 @@ export class WalletService {
   balance = signal(START_BALANCE);
   history = signal<GameRecord[]>([]);
 
-  async load(): Promise<void> {
+  /** UID přihlášeného uživatele – každý účet má vlastní zůstatek a historii. */
+  private owner: string | null = null;
+
+  /**
+   * Načte peněženku daného uživatele (bez `owner` sdílenou peněženku zařízení).
+   * Nový účet dostane `startBalance` kreditů.
+   */
+  async load(owner: string | null = null, startBalance = START_BALANCE): Promise<void> {
+    this.owner = owner;
     const [balance, history] = await Promise.all([
-      Preferences.get({ key: BALANCE_KEY }),
-      Preferences.get({ key: HISTORY_KEY }),
+      Preferences.get({ key: this.key(BALANCE_KEY) }),
+      Preferences.get({ key: this.key(HISTORY_KEY) }),
     ]);
 
-    this.balance.set(balance.value === null ? START_BALANCE : Number(balance.value));
+    this.balance.set(balance.value === null ? startBalance : Number(balance.value));
     this.history.set(history.value === null ? [] : JSON.parse(history.value));
   }
 
@@ -68,17 +76,31 @@ export class WalletService {
     await this.saveBalance();
   }
 
+  /** Admin: nastaví zůstatek na libovolnou nezápornou částku. */
+  async setBalance(amount: number): Promise<void> {
+    if (!Number.isFinite(amount) || amount < 0) {
+      throw new RangeError('Balance must be a non-negative number.');
+    }
+
+    this.balance.set(this.round(amount));
+    await this.saveBalance();
+  }
+
   async clearHistory(): Promise<void> {
     this.history.set([]);
-    await Preferences.remove({ key: HISTORY_KEY });
+    await Preferences.remove({ key: this.key(HISTORY_KEY) });
   }
 
   private async saveBalance(): Promise<void> {
-    await Preferences.set({ key: BALANCE_KEY, value: String(this.balance()) });
+    await Preferences.set({ key: this.key(BALANCE_KEY), value: String(this.balance()) });
   }
 
   private async saveHistory(): Promise<void> {
-    await Preferences.set({ key: HISTORY_KEY, value: JSON.stringify(this.history()) });
+    await Preferences.set({ key: this.key(HISTORY_KEY), value: JSON.stringify(this.history()) });
+  }
+
+  private key(base: string): string {
+    return this.owner ? `${base}:${this.owner}` : base;
   }
 
   private round(value: number): number {

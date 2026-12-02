@@ -18,6 +18,20 @@ Login and registration use Firebase Authentication (email + password).
 4. Paste `apiKey`, `authDomain`, `projectId` and `appId` into
    `src/environments/firebase.config.ts`.
 
+### Admin and tester accounts
+
+Roles are assigned by email in `src/app/models/user-role.model.ts`:
+
+| Email                | Role   | Starting credits | Extra                                        |
+| -------------------- | ------ | ---------------- | -------------------------------------------- |
+| `admin@casino.test`  | admin  | 10 000           | Admin panel in Profile (set balance, clear history) |
+| `tester@casino.test` | tester | 10 000           | –                                            |
+| any other email      | player | 1 000            | –                                            |
+
+Create these two accounts once, either by registering them in the app or in
+**Firebase Console → Authentication → Users → Add user**. Passwords are not
+stored in the repository.
+
 Until the config is filled in, the app opens on the login screen and shows a
 message that Firebase is not configured.
 

@@ -16,6 +16,8 @@
     <h2>{{ profile.name() }}</h2>
     @if (auth.user()?.email) {
     <p class="email">{{ auth.user()?.email }}</p>
+    } @if (auth.role() !== 'player') {
+    <span class="role-badge">{{ auth.role() === 'admin' ? 'Admin' : 'Tester' }}</span>
     }
     <p>Zůstatek: <strong>{{ wallet.balance() }}</strong> kreditů</p>
   </div>
@@ -31,11 +33,29 @@
     Doplnit 1000 kreditů
   </ion-button>
 
+  @if (auth.role() === 'admin') {
+  <div class="admin-panel">
+    <h3>Administrace</h3>
+    <ion-item>
+      <ion-input
+        label="Nový zůstatek"
+        labelPlacement="stacked"
+        type="number"
+        [(ngModel)]="adminBalance"
+      ></ion-input>
+    </ion-item>
+    <ion-button expand="block" (click)="adminSetBalance()">Nastavit zůstatek</ion-button>
+    <ion-button expand="block" color="danger" fill="outline" (click)="adminClearHistory()">
+      Smazat historii her
+    </ion-button>
+  </div>
+  }
+
   <ion-button expand="block" color="medium" fill="outline" class="ion-margin-top" (click)="logout()">
     Odhlásit se
   </ion-button>
 
-  @if (message) {
-  <ion-text color="medium"><p class="center">{{ message }}</p></ion-text>
+  @if (message()) {
+  <ion-text color="medium"><p class="center">{{ message() }}</p></ion-text>
   }
 </ion-content>

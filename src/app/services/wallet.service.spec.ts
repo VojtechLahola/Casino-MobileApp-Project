@@ -95,4 +95,26 @@ describe('WalletService', () => {
     expect(Preferences.set).toHaveBeenCalledWith({ key: 'balance', value: '1050' });
     expect(Preferences.remove).toHaveBeenCalledWith({ key: 'history' });
   });
+
+  it('loads a separate wallet for each user with its starting balance', async () => {
+    vi.mocked(Preferences.get).mockResolvedValue({ value: null });
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+
+    await wallet.load('uid-123', 10_000);
+    await wallet.placeBet(100);
+
+    expect(Preferences.get).toHaveBeenCalledWith({ key: 'balance:uid-123' });
+    expect(wallet.balance()).toBe(9900);
+    expect(Preferences.set).toHaveBeenCalledWith({ key: 'balance:uid-123', value: '9900' });
+    await wallet.load();
+  });
+
+  it('lets an admin set the balance and rejects negative amounts', async () => {
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+
+    await wallet.setBalance(2500.555);
+
+    expect(wallet.balance()).toBe(2500.56);
+    await expect(wallet.setBalance(-1)).rejects.toThrow(RangeError);
+  });
 });
