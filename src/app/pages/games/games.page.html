@@ -1,22 +1,41 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-title>Casino</ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        [attr.aria-label]="theme.isDark() ? 'Přepnout na světlý režim' : 'Přepnout na tmavý režim'"
+        (click)="theme.toggle()"
+      >
+        <ion-icon slot="icon-only" [name]="theme.isDark() ? 'sunny' : 'moon'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2 class="balance-card">Zůstatek: {{ wallet.balance() }} kreditů</h2>
+  <p class="greeting">Ahoj, {{ profile.name() }}</p>
 
-  <ion-list class="game-list">
+  <section class="balance">
+    <span class="label">Zůstatek</span>
+    <h2><strong>{{ wallet.balance() }}</strong> kreditů</h2>
+  </section>
+
+  <h3 class="section-title">Hry</h3>
+  <div class="grid">
     @for (game of games; track game.name) {
-    <ion-item [routerLink]="game.link" detail="true">
-      <ion-label>
-        <h2>{{ game.name }}</h2>
-        <p>{{ game.description }}</p>
-      </ion-label>
-    </ion-item>
+    <a class="tile" [routerLink]="game.link">
+      <ion-icon [name]="game.icon"></ion-icon>
+      <strong>{{ game.name }}</strong>
+      <span>{{ game.description }}</span>
+    </a>
     }
-  </ion-list>
+  </div>
 
-  <ion-note>Hraje se pouze o virtuální kredity.</ion-note>
+  <a class="row" routerLink="/tabs/leaderboard">
+    <ion-icon name="trophy-outline"></ion-icon>
+    <span>Žebříček nejlepších hráčů</span>
+    <ion-icon name="chevron-forward"></ion-icon>
+  </a>
+
+  <p class="note">Hraje se pouze o virtuální kredity.</p>
 </ion-content>

@@ -18,7 +18,8 @@ describe('GamesPage', () => {
     fixture.detectChanges();
 
     const content = fixture.nativeElement.textContent as string;
-    expect(content).toContain('Zůstatek: 375 kreditů');
+    expect(content).toContain('Zůstatek');
+    expect(content).toContain('375 kreditů');
     expect(content).toContain('Coin Flip');
     expect(content).toContain('Kolo štěstí');
     expect(content).toContain('Kostky');
