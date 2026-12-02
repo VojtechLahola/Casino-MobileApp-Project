@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/settings"></ion-back-button></ion-buttons>
+    <ion-title>Účet</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="center">
+    <ion-avatar class="avatar" (click)="takePhoto('camera')">
+      @if (profile.photo()) {
+      <img [src]="profile.photo()" alt="Profilová fotka" />
+      } @else {
+      <div class="placeholder">{{ profile.name().charAt(0) }}</div>
+      }
+    </ion-avatar>
+  </div>
+  <div class="row">
+    <ion-button fill="outline" (click)="takePhoto('camera')">Vyfotit</ion-button>
+    <ion-button fill="outline" (click)="takePhoto('gallery')">Z galerie</ion-button>
+  </div>
+  @if (profile.photo()) {
+  <ion-button expand="block" fill="clear" color="medium" size="small" (click)="removePhoto()">
+    Odebrat fotku
+  </ion-button>
+  }
+
+  <h3 class="section-title">Jméno</h3>
+  <ion-input fill="outline" label="Jméno" labelPlacement="floating" [(ngModel)]="name"></ion-input>
+  <ion-button expand="block" (click)="saveName()">Uložit jméno</ion-button>
+
+  <h3 class="section-title">Denní limit sázek</h3>
+  <ion-input
+    fill="outline"
+    label="Maximum za den (kredity)"
+    labelPlacement="floating"
+    type="number"
+    inputmode="numeric"
+    [(ngModel)]="limit"
+  ></ion-input>
+  <p class="hint">
+    @if (wallet.dailyLimit() !== null) { Dnes vsazeno {{ wallet.betTodayTotal() }} z {{ wallet.dailyLimit() }} kreditů. }
+    @else { Limit není nastaven. }
+    O půlnoci se počítání vynuluje.
+  </p>
+  <div class="row">
+    <ion-button (click)="saveLimit()">Uložit limit</ion-button>
+    <ion-button fill="outline" color="medium" [disabled]="wallet.dailyLimit() === null" (click)="clearLimit()">
+      Zrušit limit
+    </ion-button>
+  </div>
+
+  @if (message()) {
+  <ion-text color="medium"><p class="center">{{ message() }}</p></ion-text>
+  }
+</ion-content>

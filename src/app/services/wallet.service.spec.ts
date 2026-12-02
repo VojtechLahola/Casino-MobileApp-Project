@@ -35,13 +35,16 @@ describe('WalletService', () => {
         value:
           '[{"game":"Coin Flip","bet":5,"multiplier":1.95,"payout":9.75,"detail":"Orel","date":"2026-01-01T00:00:00.000Z"}]',
       })
-      .mockResolvedValueOnce({ value: '1700000000000' });
+      .mockResolvedValueOnce({ value: '1700000000000' })
+      .mockResolvedValueOnce({ value: '500' })
+      .mockResolvedValueOnce({ value: null });
 
     await wallet.load();
 
     expect(wallet.balance()).toBe(825.5);
     expect(wallet.history()).toHaveLength(1);
     expect(wallet.lastTopUp()).toBe(1_700_000_000_000);
+    expect(wallet.dailyLimit()).toBe(500);
   });
 
   it('starts with the default balance when nothing is saved', async () => {
@@ -143,6 +146,32 @@ describe('WalletService', () => {
 
     expect(wallet.lastTopUp()).toBeNull();
     expect(wallet.nextTopUpAt(2000)).toBeNull();
+  });
+
+  it('enforces an optional daily betting limit that resets each day', async () => {
+    vi.mocked(Preferences.get).mockResolvedValue({ value: null });
+    vi.mocked(Preferences.set).mockResolvedValue(undefined);
+    vi.mocked(Preferences.remove).mockResolvedValue(undefined);
+    await wallet.load();
+    wallet.balance.set(1000);
+
+    expect(wallet.validateBet(900)).toBeNull();
+
+    await wallet.setDailyLimit(100);
+    expect(wallet.validateBet(101)).toContain('dnes zbývá 100');
+    await wallet.placeBet(60);
+    expect(wallet.remainingToday()).toBe(40);
+    expect(wallet.validateBet(50)).toContain('dnes zbývá 40');
+    expect(wallet.validateBet(40)).toBeNull();
+    await wallet.placeBet(40);
+    expect(wallet.validateBet(1)).toBe('Dnes jsi vyčerpal denní limit sázek.');
+
+    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    expect(wallet.remainingToday(tomorrow)).toBe(100);
+
+    await wallet.setDailyLimit(null);
+    expect(wallet.validateBet(500)).toBeNull();
+    await expect(wallet.setDailyLimit(0)).rejects.toThrow(RangeError);
   });
 
   it('lets an admin set the balance and rejects negative amounts', async () => {

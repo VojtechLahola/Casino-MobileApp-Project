@@ -1,81 +1,53 @@
-import { Component, Input, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { IonContent, IonHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonTitle, IonToolbar } from '@ionic/angular';
+import { addIcons } from 'ionicons';
 import {
-  IonAvatar,
-  IonButton,
-  IonContent,
-  IonHeader,
-  IonLabel,
-  IonSegment,
-  IonSegmentButton,
-  IonText,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/angular';
+  chevronForward,
+  colorPaletteOutline,
+  informationCircleOutline,
+  languageOutline,
+  notificationsOutline,
+  personCircleOutline,
+  shieldCheckmarkOutline,
+  volumeHighOutline,
+} from 'ionicons/icons';
 
-import { type PhotoSource, ProfileService } from '../../services/profile.service';
-import { type ThemeMode, ThemeService } from '../../services/theme.service';
-
-type Section = 'ui' | 'account';
+interface SettingsSection {
+  title: string;
+  icon: string;
+  /** Odkaz na podstránku; bez odkazu je sekce zatím jen „Brzy“. */
+  link: string | null;
+}
 
 @Component({
   selector: 'app-settings',
   templateUrl: 'settings.page.html',
   styleUrls: ['settings.page.scss'],
-  imports: [
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonSegment,
-    IonSegmentButton,
-    IonLabel,
-    IonAvatar,
-    IonButton,
-    IonText,
-  ],
+  imports: [RouterLink, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonLabel, IonNote],
 })
 export class SettingsPage {
-  theme = inject(ThemeService);
-  profile = inject(ProfileService);
+  /** Seznam sekcí – novou zprovozníš doplněním `link` a vytvořením stránky. */
+  sections: SettingsSection[] = [
+    { title: 'Vzhled', icon: 'color-palette-outline', link: '/tabs/settings/ui' },
+    { title: 'Účet', icon: 'person-circle-outline', link: '/tabs/settings/account' },
+    { title: 'Oznámení', icon: 'notifications-outline', link: null },
+    { title: 'Zvuky a vibrace', icon: 'volume-high-outline', link: null },
+    { title: 'Jazyk', icon: 'language-outline', link: null },
+    { title: 'Soukromí a data', icon: 'shield-checkmark-outline', link: null },
+    { title: 'O aplikaci', icon: 'information-circle-outline', link: null },
+  ];
 
-  section = signal<Section>('ui');
-  message = signal<string | null>(null);
-
-  /** Query parametr `?section=account` otevře rovnou záložku Účet. */
-  @Input('section') set sectionParam(value: string | undefined) {
-    if (value === 'account' || value === 'ui') {
-      this.section.set(value);
-    }
-  }
-
-  setSection(value: unknown): void {
-    if (value === 'ui' || value === 'account') {
-      this.section.set(value);
-      this.message.set(null);
-    }
-  }
-
-  setTheme(mode: unknown): void {
-    if (mode === 'system' || mode === 'light' || mode === 'dark') {
-      void this.theme.setMode(mode as ThemeMode);
-    }
-  }
-
-  async takePhoto(source: PhotoSource): Promise<void> {
-    try {
-      const saved = await this.profile.takePhoto(source);
-      if (saved) {
-        this.message.set('Profilová fotka uložena.');
-      }
-    } catch (error) {
-      this.message.set(
-        `Fotku se nepodařilo uložit: ${error instanceof Error ? error.message : String(error)}`,
-      );
-    }
-  }
-
-  async removePhoto(): Promise<void> {
-    await this.profile.removePhoto();
-    this.message.set('Profilová fotka odebrána.');
+  constructor() {
+    addIcons({
+      chevronForward,
+      colorPaletteOutline,
+      informationCircleOutline,
+      languageOutline,
+      notificationsOutline,
+      personCircleOutline,
+      shieldCheckmarkOutline,
+      volumeHighOutline,
+    });
   }
 }

@@ -3,12 +3,14 @@
 }
 
 .avatar {
-  width: 120px;
-  height: 120px;
+  width: 112px;
+  height: 112px;
   margin: 16px auto;
   cursor: pointer;
-  border: 4px solid var(--casino-gold);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  border: 3px solid var(--ion-background-color);
+  box-shadow:
+    0 0 0 2px rgba(var(--ion-color-primary-rgb), 0.5),
+    0 4px 14px rgba(0, 0, 0, 0.15);
 }
 
 .placeholder {
@@ -17,9 +19,10 @@
   height: 100%;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #3b1fa8, #8a5cf0);
-  color: #fff;
-  font-size: 48px;
+  background: rgba(var(--ion-color-primary-rgb), 0.15);
+  color: var(--ion-color-primary);
+  font-size: 46px;
+  font-weight: 700;
 }
 
 .email {

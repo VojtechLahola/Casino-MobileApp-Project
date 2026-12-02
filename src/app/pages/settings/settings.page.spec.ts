@@ -1,41 +1,52 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
+import { SettingsAccountPage } from './settings-account.page';
 import { SettingsPage } from './settings.page';
 
 describe('SettingsPage', () => {
-  async function create() {
-    await TestBed.configureTestingModule({ imports: [SettingsPage] }).compileComponents();
+  it('lists the working sections and the upcoming ones', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SettingsPage],
+      providers: [provideRouter([])],
+    }).compileComponents();
     const fixture = TestBed.createComponent(SettingsPage);
     fixture.detectChanges();
-    return fixture;
+
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('Vzhled');
+    expect(text).toContain('Účet');
+    expect(text).toContain('Oznámení');
+    expect(text).toContain('Brzy');
+  });
+});
+
+describe('SettingsAccountPage', () => {
+  async function create() {
+    await TestBed.configureTestingModule({
+      imports: [SettingsAccountPage],
+      providers: [provideRouter([])],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(SettingsAccountPage);
+    fixture.detectChanges();
+    return fixture.componentInstance;
   }
 
-  it('starts on the UI tab with the theme choices', async () => {
-    const fixture = await create();
-    const text = fixture.nativeElement.textContent as string;
+  it('rejects a name shorter than 2 characters', async () => {
+    const page = await create();
+    page.name = 'A';
 
-    expect(text).toContain('Systém');
-    expect(text).toContain('Světlý');
-    expect(text).toContain('Tmavý');
-    expect(text).not.toContain('Vyfotit');
+    await page.saveName();
+
+    expect(page.message()).toBe('Jméno musí mít alespoň 2 znaky.');
   });
 
-  it('shows the photo controls on the Account tab', async () => {
-    const fixture = await create();
+  it('rejects a non-positive daily limit', async () => {
+    const page = await create();
+    page.limit = 0;
 
-    fixture.componentInstance.setSection('account');
-    fixture.detectChanges();
+    await page.saveLimit();
 
-    const text = fixture.nativeElement.textContent as string;
-    expect(text).toContain('Vyfotit');
-    expect(text).toContain('Z galerie');
-  });
-
-  it('opens the Account tab from the section parameter', async () => {
-    const fixture = await create();
-
-    fixture.componentInstance.sectionParam = 'account';
-
-    expect(fixture.componentInstance.section()).toBe('account');
+    expect(page.message()).toBe('Zadej kladnou částku.');
   });
 });

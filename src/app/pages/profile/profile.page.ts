@@ -41,7 +41,6 @@ export class ProfilePage {
   auth = inject(AuthService);
   private router = inject(Router);
 
-  name = '';
   message = signal<string | null>(null);
   adminBalance: number | null = null;
 
@@ -58,7 +57,6 @@ export class ProfilePage {
   canTopUp = computed(() => this.wallet.nextTopUpAt(this.now()) === null);
 
   ionViewWillEnter(): void {
-    this.name = this.profile.name();
     this.now.set(Date.now());
     this.timer = setInterval(() => this.now.set(Date.now()), 30_000);
   }
@@ -66,17 +64,6 @@ export class ProfilePage {
   ionViewWillLeave(): void {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
-  }
-
-  async saveName(): Promise<void> {
-    const name = this.name.trim();
-    if (name.length < 2) {
-      this.message.set('Jméno musí mít alespoň 2 znaky.');
-      return;
-    }
-
-    await this.profile.saveName(name);
-    this.message.set('Jméno uloženo.');
   }
 
   async addCredits(): Promise<void> {
