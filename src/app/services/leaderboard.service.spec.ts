@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getDocs, setDoc } from 'firebase/firestore';
+import { getDocs, onSnapshot, setDoc } from 'firebase/firestore';
 import { vi } from 'vitest';
 
 import type { GameRecord } from '../models/game-record.model';
@@ -25,6 +25,7 @@ vi.mock('firebase/firestore', () => ({
   serverTimestamp: vi.fn(() => 'ts'),
   setDoc: vi.fn(),
   getDocs: vi.fn(),
+  onSnapshot: vi.fn(),
 }));
 
 const record: GameRecord = {
@@ -86,5 +87,30 @@ describe('LeaderboardService', () => {
     const top = await TestBed.inject(LeaderboardService).top(10);
 
     expect(top).toEqual([{ uid: 'u1', name: 'Eva', totalWon: 500, games: 7 }]);
+  });
+
+  it('adds a signed-in player to the leaderboard before the first game', async () => {
+    await TestBed.inject(LeaderboardService).ensurePlayer('u2', '  Adam  ');
+
+    expect(setDoc).toHaveBeenCalledWith(
+      'leaderboard/u2',
+      expect.objectContaining({ name: 'Adam', totalWon: { increment: 0 }, games: { increment: 0 } }),
+      { merge: true },
+    );
+  });
+
+  it('streams live leaderboard updates from other devices', () => {
+    const unsubscribe = vi.fn();
+    vi.mocked(onSnapshot).mockImplementation(((_query: unknown, next: (s: unknown) => void) => {
+      next({ docs: [{ id: 'u3', data: () => ({ name: 'Petr', totalWon: 20, games: 1 }) }] });
+      return unsubscribe;
+    }) as never);
+    const received: unknown[] = [];
+
+    const stop = TestBed.inject(LeaderboardService).watchTop(10, (entries) => received.push(entries), vi.fn());
+    stop();
+
+    expect(received).toEqual([[{ uid: 'u3', name: 'Petr', totalWon: 20, games: 1 }]]);
+    expect(unsubscribe).toHaveBeenCalled();
   });
 });

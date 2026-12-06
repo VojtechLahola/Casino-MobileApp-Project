@@ -14,6 +14,7 @@ import {
 } from '@ionic/angular';
 
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { LeaderboardService } from '../../services/leaderboard.service';
 import { type PhotoSource, ProfileService } from '../../services/profile.service';
 import { WalletService } from '../../services/wallet.service';
 
@@ -39,6 +40,7 @@ import { WalletService } from '../../services/wallet.service';
 export class SettingsAccountPage {
   profile = inject(ProfileService);
   wallet = inject(WalletService);
+  private leaderboard = inject(LeaderboardService);
 
   name = '';
   limit: number | null = null;
@@ -74,6 +76,11 @@ export class SettingsAccountPage {
     }
 
     await this.profile.saveName(name);
+    // Nové jméno se hned propíše i do žebříčku.
+    const uid = this.leaderboard.currentUid();
+    if (uid) {
+      void this.leaderboard.ensurePlayer(uid, name);
+    }
     this.message.set('Jméno uloženo.');
   }
 

@@ -20,30 +20,54 @@ import { type LeaderboardEntry, LeaderboardService } from '../../services/leader
 })
 export class LeaderboardPage {
   private leaderboard = inject(LeaderboardService);
+  private stopWatching: (() => void) | null = null;
 
   entries = signal<LeaderboardEntry[]>([]);
   loading = signal(false);
   error = signal(false);
   me = this.leaderboard.currentUid.bind(this.leaderboard);
 
+  /** Při otevření stránky začne živě sledovat žebříček (i hráče z jiných zařízení). */
   ionViewWillEnter(): void {
-    void this.load();
+    this.watch();
   }
 
-  async refresh(event: CustomEvent): Promise<void> {
-    await this.load();
+  ionViewWillLeave(): void {
+    this.stop();
+  }
+
+  refresh(event: CustomEvent): void {
+    this.watch();
     (event.target as HTMLIonRefresherElement).complete();
   }
 
-  private async load(): Promise<void> {
+  private watch(): void {
+    this.stop();
     this.loading.set(true);
     this.error.set(false);
     try {
-      this.entries.set(await this.leaderboard.top(10));
-    } catch {
+      this.stopWatching = this.leaderboard.watchTop(
+        20,
+        (entries) => {
+          this.entries.set(entries);
+          this.error.set(false);
+          this.loading.set(false);
+        },
+        (error) => {
+          console.warn('Žebříček se nepodařilo načíst', error);
+          this.error.set(true);
+          this.loading.set(false);
+        },
+      );
+    } catch (error) {
+      console.warn('Žebříček se nepodařilo načíst', error);
       this.error.set(true);
-    } finally {
       this.loading.set(false);
     }
+  }
+
+  private stop(): void {
+    this.stopWatching?.();
+    this.stopWatching = null;
   }
 }

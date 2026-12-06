@@ -34,18 +34,25 @@ export class LoginPage {
     this.info.set(null);
   }
 
+  /** Pošle odkaz na obnovení hesla na zadaný e-mail. */
   async resetPassword(): Promise<void> {
+    if (this.loading()) return;
+
     this.info.set(null);
     if (!/^\S+@\S+\.\S+$/.test(this.email.trim())) {
       this.error.set('Zadej platný e-mail.');
       return;
     }
     this.error.set(null);
+    this.loading.set(true);
     try {
       await this.auth.resetPassword(this.email);
-      this.info.set('Poslali jsme ti e-mail s odkazem na obnovení hesla.');
+      // Firebase neprozradí, jestli účet existuje, proto opatrná hláška.
+      this.info.set('Pokud k tomuto e-mailu existuje účet, poslali jsme na něj odkaz. Zkontroluj i složku Spam.');
     } catch (error) {
       this.error.set(authErrorMessage(error));
+    } finally {
+      this.loading.set(false);
     }
   }
 

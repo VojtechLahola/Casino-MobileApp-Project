@@ -17,6 +17,8 @@ import {
 import { firebaseConfig, isFirebaseConfigured } from '../../environments/firebase.config';
 import { START_BALANCE_BY_ROLE, roleForEmail } from '../models/user-role.model';
 
+import { LanguageService } from './language.service';
+import { LeaderboardService } from './leaderboard.service';
 import { ProfileService } from './profile.service';
 import { WalletService } from './wallet.service';
 
@@ -36,6 +38,8 @@ export class AuthService {
   private auth: Auth | null = null;
   private wallet = inject(WalletService);
   private profile = inject(ProfileService);
+  private leaderboard = inject(LeaderboardService);
+  private language = inject(LanguageService);
 
   constructor() {
     if (!this.configured) {
@@ -69,8 +73,14 @@ export class AuthService {
     await this.applyUser(credential.user);
   }
 
+  /**
+   * Pošle e-mail s odkazem na obnovení hesla (v jazyce aplikace).
+   * Firebase kvůli ochraně proti zjišťování e-mailů nehlásí chybu, když účet neexistuje.
+   */
   async resetPassword(email: string): Promise<void> {
-    await sendPasswordResetEmail(this.requireAuth(), email.trim());
+    const auth = this.requireAuth();
+    auth.languageCode = this.language.language();
+    await sendPasswordResetEmail(auth, email.trim().toLowerCase());
   }
 
   async logout(): Promise<void> {
@@ -89,6 +99,10 @@ export class AuthService {
       this.wallet.load(owner, startBalance),
       this.profile.load(owner, user?.displayName || 'Hráč'),
     ]);
+    if (user) {
+      // Hráč je v žebříčku vidět na všech zařízeních hned po přihlášení.
+      void this.leaderboard.ensurePlayer(user.uid, this.profile.name());
+    }
   }
 
   private requireAuth(): Auth {

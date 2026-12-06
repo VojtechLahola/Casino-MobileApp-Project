@@ -107,6 +107,8 @@ const translations: Record<string, string> = {
   'Dnes vsazeno {bet} z {limit} kreditů.': 'Bet today: {bet} of {limit} credits.',
   'Zadej platný e-mail.': 'Enter a valid email address.',
   'Poslali jsme ti e-mail s odkazem na obnovení hesla.': 'We sent you an email with a password reset link.',
+  'Pokud k tomuto e-mailu existuje účet, poslali jsme na něj odkaz. Zkontroluj i složku Spam.':
+    'If an account exists for this email, we sent it a reset link. Check your spam folder too.',
   'Heslo musí mít alespoň 6 znaků.': 'Password must be at least 6 characters.',
   'Hesla se neshodují.': 'Passwords do not match.',
   'Neplatný e-mail.': 'Invalid email address.',
@@ -117,6 +119,8 @@ const translations: Record<string, string> = {
   'Nepodařilo se spojit se serverem. Zkontroluj připojení k internetu.':
     'Could not connect to the server. Check your internet connection.',
   'Příliš mnoho pokusů. Zkus to za chvíli znovu.': 'Too many attempts. Try again later.',
+  'Tato doména není ve Firebase povolená (Authentication → Settings → Authorized domains).':
+    'This domain is not allowed in Firebase (Authentication → Settings → Authorized domains).',
   'Ve Firebase není zapnuté přihlášení e-mailem a heslem.': 'Email and password sign-in is not enabled in Firebase.',
   'Firebase není nastavený – doplň konfiguraci v src/environments/firebase.config.ts.':
     'Firebase is not configured. Update src/environments/firebase.config.ts.',

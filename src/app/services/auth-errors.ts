@@ -21,6 +21,9 @@ export function authErrorMessage(error: unknown): string {
       return 'Heslo musí mít alespoň 6 znaků.';
     case 'auth/network-request-failed':
       return 'Nepodařilo se spojit se serverem. Zkontroluj připojení k internetu.';
+    case 'auth/unauthorized-continue-uri':
+    case 'auth/unauthorized-domain':
+      return 'Tato doména není ve Firebase povolená (Authentication → Settings → Authorized domains).';
     case 'auth/too-many-requests':
       return 'Příliš mnoho pokusů. Zkus to za chvíli znovu.';
     case 'auth/operation-not-allowed':

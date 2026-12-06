@@ -1,70 +1,72 @@
 # Casino Mobile App
 
-Casino app built with Ionic, Angular, and Capacitor. The games use virtual credits.
+Mobilní aplikace kasina, ve které se hraje jen o virtuální kredity. Hráč se přihlásí
+e-mailem a heslem, hraje čtyři hry (Coin Flip, Kolo štěstí, Kostky, Miny), vidí historii
+svých her a soutěží s ostatními hráči v online žebříčku.
 
-## Prerequisites
+**Git repozitář:** https://github.com/VojtechLahola/Casino-MobileApp-Project
 
-```bash
-Node.js and npm
-```
+## Funkce
 
-## User accounts (Firebase)
+- Registrace, přihlášení a obnovení zapomenutého hesla e-mailem (Firebase Authentication)
+- Hry: Coin Flip, Kolo štěstí, Kostky, Miny
+- Peněženka s kredity, doplnění kreditů jednou za 24 hodin, denní limit sázek
+- Historie odehraných her
+- Online žebříček hráčů s nejvyšší výhrou (Firestore, aktualizuje se živě)
+- Profil s fotkou z fotoaparátu nebo galerie, vibrace při výsledku hry
+- Nastavení: světlý / tmavý režim, čeština / angličtina
+- Role uživatelů: admin (správa zůstatku a historie), tester, hráč
 
-Login and registration use Firebase Authentication (email + password).
+## Použité technologie
 
-1. Create a project at https://console.firebase.google.com.
-2. In **Build → Authentication → Sign-in method**, enable **Email/Password**.
-3. In **Project settings → Your apps**, add a **Web app** and copy its config.
-4. Paste `apiKey`, `authDomain`, `projectId` and `appId` into
-   `src/environments/firebase.config.ts`.
+| Technologie | Použití |
+| --- | --- |
+| Ionic 9 + Angular 22 | Uživatelské rozhraní a logika aplikace |
+| Capacitor 9 | Běh na Androidu, fotoaparát, vibrace, ukládání dat (Preferences) |
+| Firebase Authentication | Účty uživatelů a obnova hesla |
+| Cloud Firestore | Online žebříček hráčů |
+| TypeScript, SCSS | Jazyk a styly |
+| Vitest, Playwright | Unit testy a end-to-end testy |
+| ESLint, Prettier | Kontrola a formátování kódu |
 
-### Admin and tester accounts
+## Sestavení a spuštění
 
-Roles are assigned by email in `src/app/models/user-role.model.ts`:
-
-| Email                | Role   | Starting credits | Extra                                        |
-| -------------------- | ------ | ---------------- | -------------------------------------------- |
-| `admin@casino.test`  | admin  | 10 000           | Admin panel in Profile (set balance, clear history) |
-| `tester@casino.test` | tester | 10 000           | –                                            |
-| any other email      | player | 1 000            | –                                            |
-
-Create these two accounts once, either by registering them in the app or in
-**Firebase Console → Authentication → Users → Add user**. Passwords are not
-stored in the repository.
-
-Until the config is filled in, the app opens on the login screen and shows a
-message that Firebase is not configured.
-
-## Install and run
+Potřeba: Node.js a npm. Pro Android navíc Android Studio.
 
 ```bash
-npm ci
-npm start
+npm ci          # instalace závislostí
+npm start       # spuštění v prohlížeči na http://localhost:4200
 ```
 
-Open the local URL printed by Angular CLI (normally `http://localhost:4200`).
-
-## Tests and checks
+Spuštění na Androidu:
 
 ```bash
-npm run test:unit    # Vitest unit tests
-npm run test:e2e     # Playwright browser test; starts the app automatically
-npm test             # Unit and end-to-end tests
-npm run check        # Lint, formatting, type checks, and production build
+npm run build           # sestaví web do složky www/
+npx cap sync android    # zkopíruje build do Android projektu
+npx cap open android    # otevře projekt v Android Studiu, odtud Run ▶
 ```
 
-If Playwright reports that its browser is not installed, install Chromium once:
+Testy a kontroly:
 
 ```bash
-npx playwright install chromium
+npm run test:unit    # unit testy (Vitest)
+npm run test:e2e     # end-to-end test (Playwright)
+npm run check        # lint, formátování a produkční build
 ```
 
-## Production build
+### Nastavení Firebase
 
-```bash
-npm run build
-```
+Konfigurace projektu je v `src/environments/firebase.config.ts`. Ve Firebase Console musí být:
 
-The web build is written to `www/`. This checkout does not include a configured
-Android platform project, so this command builds the web app and does not produce
-an APK.
+1. **Authentication → Sign-in method:** zapnutý **Email/Password**.
+2. **Firestore Database:** vytvořená databáze a v záložce **Rules** vložená pravidla ze souboru
+   `firestore.rules` (tlačítko **Publish**).
+
+## Rozdělení práce v týmu
+
+| Člen týmu | Co udělal |
+| --- | --- |
+| Vojtěch Lahola | Přihlašovací obrazovka s Firebase, obnova hesla, žebříček hráčů, nastavení (tmavý režim, účet, denní limit sázek), doplnění kreditů 1× za 24 h, ikona aplikace, opravy hry Miny |
+| Mofrus | Založení projektu, navigace a vzhled, logika her, Coin Flip a Kolo štěstí, role uživatelů a administrace, fotka z fotoaparátu, testy |
+| ayeitzfire | Kostky, Miny, historie her, profil s fotkou a vibrace |
+| Ondřej Šubert | Peněženka a ukládání dat, profil hráče, čeština a angličtina, vylepšená zpětná vazba výsledků her |
