@@ -66,7 +66,5 @@ Konfigurace projektu je v `src/environments/firebase.config.ts`. Ve Firebase Con
 
 | Člen týmu | Co udělal |
 | --- | --- |
-| Vojtěch Lahola | Přihlašovací obrazovka s Firebase, obnova hesla, žebříček hráčů, nastavení (tmavý režim, účet, denní limit sázek), doplnění kreditů 1× za 24 h, ikona aplikace, opravy hry Miny |
-| Mofrus | Založení projektu, navigace a vzhled, logika her, Coin Flip a Kolo štěstí, role uživatelů a administrace, fotka z fotoaparátu, testy |
-| ayeitzfire | Kostky, Miny, historie her, profil s fotkou a vibrace |
-| Ondřej Šubert | Peněženka a ukládání dat, profil hráče, čeština a angličtina, vylepšená zpětná vazba výsledků her |
+| Vojtěch Lahola | Založení projektu, navigace a vzhled, Coin Flip a Kolo štěstí, přihlašovací obrazovka, obnova hesla, žebříček hráčů, nastavení, doplnění kreditů |
+| Ondřej Šubert | Kostky, Miny, historie her, profil s fotkou, kredity a ukládání dat, profil hráče, změna jazyka, drobné úpravy UI |
